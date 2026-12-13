@@ -1,0 +1,1801 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Thi Kinh Tế Chính Trị Mác - Lênin | Quiz Tương Tác</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #F7F6F2;
+      color: #0F172A;
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .option-btn {
+      transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .option-btn:not(:disabled):hover {
+      transform: translateY(-1px);
+    }
+    .option-btn:not(:disabled):active {
+      transform: translateY(0px);
+    }
+    /* Custom scrollbar for chapter pills on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- Top Header -->
+  <header class="bg-[#0F2342] text-white shadow-md sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
+      <button onclick="goHome()" class="flex items-center gap-3 text-left group focus:outline-none">
+        <div class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-300 font-extrabold text-lg group-hover:bg-emerald-500/30 transition">
+          KT
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight leading-tight">Kinh Tế Chính Trị Mác - Lênin</h1>
+          <p class="text-xs text-slate-300 hidden sm:block">Ngân hàng câu hỏi trọng tâm Chương 3 – Chương 6 có giải thích tức thì</p>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button id="btn-home-nav" onclick="goHome()" class="hidden px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs sm:text-sm font-medium transition flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+          <span>Chọn chương</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Quick Chapter Switcher Bar -->
+    <div id="quick-nav-bar" class="bg-[#162F56] border-t border-white/10 hidden">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar text-xs">
+        <span class="text-slate-400 font-medium shrink-0">Chuyển nhanh:</span>
+        <div id="quick-chapter-pills" class="flex items-center gap-1.5 shrink-0"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- VIEW 1: HOME / CHAPTER SELECTOR -->
+    <section id="view-home" class="fade-in space-y-6">
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200/80">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#0F2342]/10 text-[#0F2342] mb-2">
+              Trọng tâm Chương 3 – Chương 6 • Chuẩn giáo trình
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0F2342] tracking-tight">Chọn chuyên đề để bắt đầu luyện tập</h2>
+            <p class="text-slate-600 text-sm sm:text-base mt-1.5">
+              Nhấp chọn đáp án <strong>A, B, C, D</strong> (hoặc phím <kbd class="px-1.5 py-0.5 text-xs bg-slate-100 border border-slate-300 rounded">1-4</kbd>) để xem ngay kết quả đúng/sai cùng giải thích ngắn gọn bên dưới.
+            </p>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2.5 shrink-0">
+            <button onclick="startMixedQuiz()" class="px-5 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-sm hover:shadow transition flex items-center justify-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+              <span>Ôn tập ngẫu nhiên (30 câu)</span>
+            </button>
+            <button onclick="startAllChaptersQuiz()" class="px-5 py-3.5 rounded-xl bg-[#0F2342] hover:bg-[#1a3a6c] text-white font-semibold text-sm shadow-sm hover:shadow transition flex items-center justify-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+              <span>Làm trọn bộ Chương 3–6</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Options toggles -->
+        <div class="pt-4 flex flex-wrap items-center justify-between gap-4 text-sm text-slate-600">
+          <div class="flex flex-wrap items-center gap-5">
+            <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+              <input type="checkbox" id="toggle-shuffle-q" class="w-4 h-4 rounded text-[#0F2342] focus:ring-[#0F2342]" checked>
+              <span>Xáo trộn thứ tự câu hỏi</span>
+            </label>
+            <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+              <input type="checkbox" id="toggle-shuffle-opt" class="w-4 h-4 rounded text-[#0F2342] focus:ring-[#0F2342]">
+              <span>Xáo trộn thứ tự đáp án A/B/C/D</span>
+            </label>
+          </div>
+          <div id="wrong-bank-status" class="text-xs font-medium text-slate-500">
+            Chưa có câu sai được lưu trong phiên này
+          </div>
+        </div>
+      </div>
+
+      <!-- Chapter Cards Grid -->
+      <div id="chapter-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- VIEW 2: ACTIVE QUIZ -->
+    <section id="view-quiz" class="hidden fade-in space-y-5">
+      <!-- Top Status & Progress Card -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+          <div>
+            <span id="quiz-chapter-badge" class="text-xs font-bold uppercase tracking-wider text-[#0F2342] bg-[#0F2342]/10 px-2.5 py-1 rounded-lg">
+              Chương 3
+            </span>
+            <h2 id="quiz-chapter-title" class="text-base sm:text-lg font-bold text-slate-900 mt-1.5">
+              Giá trị thặng dư trong nền kinh tế thị trường
+            </h2>
+          <span class="text-xs text-slate-400 hidden sm:inline">Phím tắt: 1-4 / A-D để chọn • Enter / → câu tiếp</span>
+        </div>
+
+          <!-- Score Counters -->
+          <div class="flex items-center gap-2.5 sm:gap-3">
+            <div class="px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs sm:text-sm font-bold flex items-center gap-1.5">
+              <span>✓ Đúng:</span>
+              <span id="stat-correct">0</span>
+            </div>
+            <div class="px-3 py-1.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs sm:text-sm font-bold flex items-center gap-1.5">
+              <span>✕ Sai:</span>
+              <span id="stat-wrong">0</span>
+            </div>
+            <div class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs sm:text-sm font-semibold">
+              Câu <span id="stat-current">1</span>/<span id="stat-total">30</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+          <div id="quiz-progress-bar" class="h-full bg-[#0F2342] transition-all duration-300 rounded-full" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Question Card -->
+      <div class="bg-white rounded-2xl p-5 sm:p-8 shadow-sm border border-slate-200/80">
+        <div class="flex items-start justify-between gap-3 mb-5">
+          <div class="flex items-center gap-2">
+            <span id="question-number-pill" class="px-3 py-1 rounded-lg bg-[#0F2342] text-white text-xs font-bold">
+              Câu 1
+            </span>
+            <span id="question-origin-tag" class="text-xs text-slate-400 font-medium"></span>
+          </div>
+          <span class="text-xs text-slate-400 hidden sm:inline">Phím tắt: 1-4 hoặc A-D</span>
+        </div>
+
+        <h3 id="question-text" class="text-lg sm:text-xl font-bold text-slate-900 leading-relaxed mb-6">
+          Nội dung câu hỏi sẽ hiển thị tại đây...
+        </h3>
+
+        <!-- 4 Options A B C D -->
+        <div id="options-container" class="space-y-3">
+          <!-- Rendered dynamically -->
+        </div>
+
+        <!-- Feedback & Explanation Box (Hidden until answered) -->
+        <div id="feedback-box" class="hidden mt-6 rounded-2xl p-4 sm:p-5 border transition-all fade-in">
+          <div class="flex items-center gap-2.5 mb-2">
+            <span id="feedback-icon" class="w-7 h-7 rounded-full flex items-center justify-center font-bold text-sm"></span>
+            <span id="feedback-title" class="font-extrabold text-base"></span>
+          </div>
+          <p id="feedback-explanation" class="text-sm sm:text-base text-slate-700 leading-relaxed pl-9">
+            Giải thích ngắn gọn...
+          </p>
+        </div>
+
+        <!-- Bottom Controls -->
+        <div class="mt-6 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+          <button onclick="finishQuizEarly()" class="px-4 py-2.5 rounded-xl text-slate-500 hover:text-slate-800 hover:bg-slate-100 text-xs sm:text-sm font-medium transition">
+            Kết thúc & xem điểm
+          </button>
+
+          <button id="btn-next" onclick="nextQuestion()" disabled class="px-6 py-3 rounded-xl bg-[#0F2342] hover:bg-[#193766] disabled:bg-slate-200 disabled:text-slate-400 disabled:cursor-not-allowed text-white font-semibold text-sm shadow-sm transition flex items-center gap-2 ml-auto">
+            <span id="btn-next-label">Câu tiếp theo</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: SUMMARY & WRONG ANSWERS REVIEW -->
+    <section id="view-summary" class="hidden fade-in space-y-6">
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200/80 text-center">
+        <div id="summary-badge-icon" class="w-16 h-16 rounded-2xl bg-emerald-100 text-emerald-600 mx-auto flex items-center justify-center text-3xl font-extrabold mb-4">
+          ★
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0F2342]">Hoàn thành lượt ôn tập!</h2>
+        <p id="summary-subtitle" class="text-slate-600 mt-1 text-sm sm:text-base">Chương 3: Giá trị thặng dư trong nền kinh tế thị trường</p>
+
+        <!-- Stats Grid -->
+        <div class="grid grid-cols-3 gap-3 sm:gap-5 max-w-xl mx-auto my-6">
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/70">
+            <div class="text-xs text-slate-500 font-medium">Điểm hệ 10</div>
+            <div id="summary-score-10" class="text-2xl sm:text-3xl font-extrabold text-[#0F2342] mt-1">8.5</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200/70">
+            <div class="text-xs text-emerald-700 font-medium">Trả lời đúng</div>
+            <div id="summary-correct-count" class="text-2xl sm:text-3xl font-extrabold text-emerald-700 mt-1">25/30</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200/70">
+            <div class="text-xs text-rose-700 font-medium">Trả lời sai</div>
+            <div id="summary-wrong-count" class="text-2xl sm:text-3xl font-extrabold text-rose-700 mt-1">5</div>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <button id="btn-retry-wrong" onclick="retryWrongQuestions()" class="px-5 py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold text-sm shadow-sm transition flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+            <span>Làm lại các câu trả lời sai (<span id="btn-retry-wrong-count">0</span>)</span>
+          </button>
+
+          <button onclick="restartCurrentQuiz()" class="px-5 py-3 rounded-xl bg-[#0F2342] hover:bg-[#193766] text-white font-semibold text-sm shadow-sm transition">
+            Làm lại chương này
+          </button>
+
+          <button onclick="goHome()" class="px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-sm transition">
+            Về danh sách chương
+          </button>
+        </div>
+      </div>
+
+      <!-- Review Wrong Questions List -->
+      <div id="wrong-review-section" class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200/80">
+        <h3 class="text-lg font-extrabold text-slate-900 mb-4 flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+          <span>Danh sách các câu làm sai cần xem lại</span>
+        </h3>
+        <div id="wrong-review-list" class="space-y-4">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="py-5 text-center text-xs text-slate-400 border-t border-slate-200/60 mt-auto">
+    Tổng hợp từ Ngân hàng câu hỏi & Giáo trình Kinh tế chính trị Mác - Lênin • Chúc bạn thi đạt điểm cao!
+  </footer>
+
+  <script>
+    // =========================================================================
+    // DỮ LIỆU NGÂN HÀNG CÂU HỎI TRỌNG TÂM CHƯƠNG 3 – CHƯƠNG 6
+    // =========================================================================
+    const CHAPTERS = [
+      {
+        id: 'ch3',
+        shortTitle: 'Chương 3',
+        title: 'Giá trị thặng dư trong nền kinh tế thị trường',
+        description: 'Công thức chung T–H–T\', hàng hóa sức lao động, tư bản bất biến & khả biến, m\' & M, sản xuất giá trị thặng dư, tích lũy, lợi nhuận & địa tô.',
+        badgeColor: 'bg-indigo-100 text-indigo-800',
+        questions: [
+          {
+            q: 'Công thức chung của tư bản là công thức nào sau đây?',
+            options: ['H – T – H', 'T – SX – T\'', 'H – T – H\'', 'T – H – T\''],
+            answer: 3,
+            explanation: 'Tư bản vận động theo công thức T – H – T\' (với T\' = T + ΔT và ΔT > 0), lấy việc thu thêm giá trị (giá trị thặng dư) làm mục đích.'
+          },
+          {
+            q: 'Học thuyết kinh tế nào của C. Mác được coi là "hòn đá tảng" trong toàn bộ lý luận kinh tế của ông?',
+            options: ['Học thuyết giá trị lao động', 'Học thuyết tích lũy tư sản', 'Học thuyết tái sản xuất tư bản', 'Học thuyết giá trị thặng dư'],
+            answer: 3,
+            explanation: 'Học thuyết giá trị thặng dư vạch trần bản chất bóc lột trong phương thức sản xuất TBCN, được V.I. Lênin gọi là hòn đá tảng của học thuyết kinh tế Mác.'
+          },
+          {
+            q: 'Điều kiện biến sức lao động trở thành hàng hóa là gì?',
+            options: [
+              'Người lao động được tự do về thân thể và không có tư liệu tiêu dùng',
+              'Người lao động không được tự do về thân thể và không có tư liệu sản xuất',
+              'Người lao động được tự do về thân thể và có tư liệu sản xuất',
+              'Người lao động được tự do về thân thể và không có tư liệu sản xuất'
+            ],
+            answer: 3,
+            explanation: 'Sức lao động chỉ trở thành hàng hóa khi hội đủ 2 điều kiện: tự do về thân thể để có quyền bán sức lao động và không có tư liệu sản xuất nên buộc phải bán.'
+          },
+          {
+            q: 'Hàng hóa sức lao động mang yếu tố nào sau đây trong giá trị của nó?',
+            options: ['Tinh thần và vật chất', 'Vật chất và tự nhiên', 'Tinh thần và tự do', 'Tinh thần và lịch sử'],
+            answer: 3,
+            explanation: 'Khác với hàng hóa thông thường, giá trị hàng hóa sức lao động còn bao hàm cả yếu tố tinh thần và lịch sử tùy thuộc hoàn cảnh từng nước, từng thời kỳ.'
+          },
+          {
+            q: 'Theo C. Mác, vì sao hàng hóa sức lao động là chìa khóa giải quyết mâu thuẫn công thức chung của tư bản?',
+            options: [
+              'Vì khi mua bán nó không tuân theo quy luật giá trị',
+              'Vì giá trị sử dụng của nó khi tiêu dùng có khả năng tạo ra một lượng giá trị mới lớn hơn giá trị của chính bản thân nó',
+              'Vì giá trị của nó bằng không',
+              'Vì nhà tư bản mua được nó với giá rẻ mạt'
+            ],
+            answer: 1,
+            explanation: 'Trong khi hàng hóa thông thường mất đi giá trị sử dụng khi tiêu dùng, hàng hóa sức lao động khi sử dụng lại tạo ra giá trị mới (v + m) lớn hơn giá trị sức lao động (v).'
+          },
+          {
+            q: 'Giá trị của hàng hóa sức lao động được đo lường gián tiếp thông qua yếu tố nào?',
+            options: [
+              'Giá trị những tư liệu sản xuất để công nhân làm việc',
+              'Giá trị những tư liệu tiêu dùng cần thiết để tái sản xuất sức lao động của người lao động, nuôi gia đình và chi phí đào tạo',
+              'Tổng giá trị sản phẩm công nhân tạo ra trong ngày',
+              'Lợi nhuận trung bình của nhà tư bản'
+            ],
+            answer: 1,
+            explanation: 'Giá trị sức lao động đo gián tiếp bằng giá trị tư liệu sinh hoạt tái sản xuất sức lao động cho công nhân và con cái họ, kèm chi phí đào tạo.'
+          },
+          {
+            q: 'Giá trị thặng dư (m) được định nghĩa chính xác là gì?',
+            options: [
+              'Phần lao động được trả công của người công nhân',
+              'Toàn bộ giá trị mới do công nhân tạo ra',
+              'Bộ phận giá trị mới dôi ra ngoài giá trị sức lao động do người lao động làm thuê tạo ra và thuộc về nhà tư bản',
+              'Khoản chênh lệch do mua rẻ bán đắt trên thị trường'
+            ],
+            answer: 2,
+            explanation: 'Giá trị thặng dư (m) là phần giá trị mới dôi ra ngoài giá trị sức lao động (v), là kết quả lao động không công của công nhân làm thuê bị nhà tư bản chiếm đoạt.'
+          },
+          {
+            q: 'Ngày lao động của công nhân trong chủ nghĩa tư bản được chia thành hai phần nào?',
+            options: [
+              'Thời gian lao động giản đơn và thời gian lao động thặng dư',
+              'Thời gian lao động phức tạp và thời gian lao động thặng dư',
+              'Thời gian lao động giản đơn và thời gian lao động phức tạp',
+              'Thời gian lao động cần thiết (tất yếu) và thời gian lao động thặng dư'
+            ],
+            answer: 3,
+            explanation: 'Ngày lao động của công nhân gồm: thời gian lao động tất yếu (bù đắp giá trị sức lao động v) và thời gian lao động thặng dư (tạo ra m cho nhà tư bản).'
+          },
+          {
+            q: 'Căn cứ vào đâu để C. Mác phân chia tư bản thành tư bản bất biến (c) và tư bản khả biến (v)?',
+            options: [
+              'Căn cứ vào phương thức chu chuyển giá trị vào sản phẩm',
+              'Căn cứ vào hình thái tồn tại vật chất hay tiền tệ',
+              'Căn cứ vào vai trò của từng bộ phận tư bản trong quá trình sản xuất ra giá trị thặng dư',
+              'Căn cứ vào thời gian sử dụng dài hay ngắn'
+            ],
+            answer: 2,
+            explanation: 'Tư bản bất biến (c - tư liệu sản xuất) là điều kiện cần để sản xuất, không đổi về lượng; tư bản khả biến (v - sức lao động) là nguồn gốc trực tiếp tạo ra m.'
+          },
+          {
+            q: 'Tư bản bất biến (c) được hiểu như thế nào?',
+            options: [
+              'Bộ phận tư bản tồn tại dưới hình thái sức lao động và tăng lên về lượng',
+              'Bộ phận tư bản tồn tại dưới hình thức tư liệu sản xuất mà giá trị được lao động cụ thể bảo toàn và chuyển nguyên vẹn vào sản phẩm',
+              'Giá trị của nó mất đi hoàn toàn sau sản xuất',
+              'Giá trị của nó biến đổi tỷ lệ thuận với cường độ lao động'
+            ],
+            answer: 1,
+            explanation: 'Giá trị của tư liệu sản xuất (c) được lao động cụ thể của công nhân bảo toàn và chuyển nguyên vẹn vào sản phẩm mới, không biến đổi về lượng.'
+          },
+          {
+            q: 'Bản chất của tiền công trong chủ nghĩa tư bản là gì?',
+            options: [
+              'Giá cả của lao động',
+              'Giá trị của toàn bộ sản phẩm công nhân làm ra',
+              'Giá cả của hàng hóa sức lao động',
+              'Khoản tiền nhà tư bản ban ơn cho người lao động'
+            ],
+            answer: 2,
+            explanation: 'Tiền công là giá cả của hàng hóa sức lao động, nhưng hình thức trả công sau khi làm việc khiến người ta dễ lầm tưởng đó là giá cả của lao động.'
+          },
+          {
+            q: 'Hai hình thức cơ bản của tiền công trong chủ nghĩa tư bản là gì?',
+            options: [
+              'Tiền công tính theo thời gian và tiền công tính theo sản phẩm',
+              'Tiền công danh nghĩa và tiền công thực tế',
+              'Tiền công lao động cụ thể và tiền công lao động trừu tượng',
+              'Tiền công cố định và tiền công lưu động'
+            ],
+            answer: 0,
+            explanation: 'Hai hình thức cơ bản trả công là tiền công tính theo thời gian (giờ, ngày, tháng) và tiền công tính theo sản phẩm (căn cứ số lượng và chất lượng sản phẩm).'
+          },
+          {
+            q: 'Tỷ suất giá trị thặng dư (m\') được tính bằng công thức nào?',
+            options: [
+              'm\' = (m / c) × 100%',
+              'm\' = [m / (c + v)] × 100%',
+              'm\' = (m / v) × 100% = (t\' / t) × 100%',
+              'm\' = (v / m) × 100%'
+            ],
+            answer: 2,
+            explanation: 'Tỷ suất giá trị thặng dư m\' = (m/v) × 100% hoặc (t\'/t) × 100%, phản ánh trình độ bóc lột của nhà tư bản đối với lao động làm thuê.'
+          },
+          {
+            q: 'Nếu giá trị thặng dư m = 6, tư bản khả biến v = 2 thì tỷ suất giá trị thặng dư m\' bằng bao nhiêu?',
+            options: ['200%', '250%', '300%', '350%'],
+            answer: 2,
+            explanation: 'Áp dụng công thức m\' = (m / v) × 100% = (6 / 2) × 100% = 300%.'
+          },
+          {
+            q: 'Khối lượng giá trị thặng dư (M = m\'.V) phản ánh điều gì?',
+            options: [
+              'Trình độ bóc lột của tư bản đối với công nhân',
+              'Tốc độ chu chuyển của tư bản ứng trước',
+              'Quy mô giá trị thặng dư (quy mô bóc lột) mà nhà tư bản thu được',
+              'Hiệu quả sử dụng máy móc thiết bị'
+            ],
+            answer: 2,
+            explanation: 'Trong khi m\' phản ánh trình độ bóc lột, thì M = m\'.V phản ánh quy mô giá trị thặng dư bằng tiền mà nhà tư bản thu được.'
+          },
+          {
+            q: 'Để thu được giá trị thặng dư tuyệt đối, nhà tư bản thực hiện biện pháp nào?',
+            options: [
+              'Rút ngắn thời gian lao động tất yếu nhờ tăng năng suất lao động xã hội',
+              'Kéo dài ngày lao động vượt quá thời gian lao động tất yếu (hoặc tăng cường độ lao động) trong khi năng suất lao động không đổi',
+              'Cải tiến kỹ thuật để hạ giá trị cá biệt thấp hơn giá trị xã hội',
+              'Giảm bớt quy mô tư bản khả biến'
+            ],
+            answer: 1,
+            explanation: 'Giá trị thặng dư tuyệt đối thu được bằng cách kéo dài ngày lao động hoặc tăng cường độ lao động khi thời gian lao động tất yếu không đổi.'
+          },
+          {
+            q: 'Giá trị thặng dư tương đối thu được bằng cách nào?',
+            options: [
+              'Kéo dài ngày lao động vượt quá giới hạn thể chất của công nhân',
+              'Rút ngắn thời gian lao động tất yếu nhờ tăng năng suất lao động xã hội, do đó kéo dài thời gian lao động thặng dư khi độ dài ngày lao động không đổi',
+              'Cắt giảm trực tiếp tiền lương danh nghĩa dưới mức tối thiểu',
+              'Tăng ca làm thêm giờ vào ban đêm'
+            ],
+            answer: 1,
+            explanation: 'Tăng năng suất lao động xã hội làm giảm giá trị tư liệu sinh hoạt, qua đó rút ngắn thời gian lao động tất yếu (t) và tăng thời gian thặng dư (t\').'
+          },
+          {
+            q: 'Nhận xét nào sau đây đúng về giá trị thặng dư siêu ngạch?',
+            options: [
+              'Là hình thái biến tướng của giá trị thặng dư tuyệt đối',
+              'Dựa trên cơ sở tăng năng suất lao động cá biệt; tạm thời với từng xí nghiệp nhưng thường xuyên xét trên toàn xã hội',
+              'Chỉ tồn tại vĩnh viễn ở một doanh nghiệp duy nhất',
+              'Không liên quan đến tiến bộ kỹ thuật'
+            ],
+            answer: 1,
+            explanation: 'Giá trị thặng dư siêu ngạch là hình thái biến tướng của giá trị thặng dư tương đối, là động lực mạnh nhất thúc đẩy cải tiến kỹ thuật.'
+          },
+          {
+            q: 'Tuần hoàn tư bản công nghiệp là sự thống nhất của ba hình thái nào?',
+            options: [
+              'Tư bản lưu thông, tư bản sản xuất và tư bản hàng hóa',
+              'Tư bản tiền tệ, tư bản sản xuất và tư bản hàng hóa',
+              'Tư bản cố định, tư bản lưu động và tư bản cho vay',
+              'Tư bản bất biến, tư bản khả biến và tư bản thương nghiệp'
+            ],
+            answer: 1,
+            explanation: 'Tuần hoàn tư bản trải qua 3 giai đoạn và mang 3 hình thái kế tiếp nhau: Tư bản tiền tệ (T) → Tư bản sản xuất (SX) → Tư bản hàng hóa (H\').'
+          },
+          {
+            q: 'Một tư bản có thời gian chu chuyển là 6 tháng/vòng thì tốc độ chu chuyển tư bản (n) trong 1 năm là bao nhiêu?',
+            options: ['n = 2 vòng/năm', 'n = 4 vòng/năm', 'n = 6 vòng/năm', 'n = 0,5 vòng/năm'],
+            answer: 0,
+            explanation: 'Áp dụng công thức n = CH / ch = 12 tháng / 6 tháng = 2 vòng/năm.'
+          },
+          {
+            q: 'Yếu tố nào dưới đây thuộc cả tư bản khả biến và tư bản lưu động?',
+            options: [
+              'Máy móc, thiết bị sản xuất',
+              'Nguyên, nhiên, vật liệu',
+              'Tiền công công nhân (sức lao động)',
+              'Nhà xưởng, kho bãi'
+            ],
+            answer: 2,
+            explanation: 'Sức lao động vừa là tư bản khả biến (tạo ra m), vừa thuộc tư bản lưu động vì giá trị của nó hoàn lại toàn bộ sau một chu kỳ sản xuất.'
+          },
+          {
+            q: 'Hao mòn hữu hình của tư bản cố định là gì?',
+            options: [
+              'Sự mất giá thuần túy về giá trị do tiến bộ khoa học kỹ thuật',
+              'Hao mòn vật chất do quá trình sử dụng hoặc do tác động của tự nhiên làm giảm giá trị sử dụng và giá trị',
+              'Sự khấu hao hết giá trị trên sổ sách kế toán',
+              'Chi phí bảo dưỡng máy móc định kỳ'
+            ],
+            answer: 1,
+            explanation: 'Hao mòn hữu hình là hao mòn về mặt vật chất (mài mòn cơ học khi vận hành hoặc gỉ sét do tự nhiên), còn hao mòn vô hình là mất giá do công nghệ mới.'
+          },
+          {
+            q: 'Thực chất của quá trình tích lũy tư bản là gì?',
+            options: [
+              'Là quá trình cất trữ tiền vàng trong két sắt',
+              'Là quá trình tư bản hóa giá trị thặng dư (biến một phần giá trị thặng dư thành tư bản phụ thêm)',
+              'Là quá trình vay vốn ngân hàng để trả lương',
+              'Là quá trình tiêu dùng hết giá trị thặng dư cho cá nhân nhà tư bản'
+            ],
+            answer: 1,
+            explanation: 'Tích lũy tư bản là việc chuyển hóa một phần giá trị thặng dư thành tư bản phụ thêm để thực hiện tái sản xuất mở rộng.'
+          },
+          {
+            q: 'Sự khác nhau cơ bản giữa tích tụ tư bản và tập trung tư bản là gì?',
+            options: [
+              'Tích tụ làm tăng cả tư bản cá biệt và tư bản xã hội; còn tập trung chỉ làm tăng tư bản cá biệt, không làm tăng tư bản xã hội',
+              'Tập trung tư bản làm tăng tư bản xã hội, còn tích tụ thì không',
+              'Tích tụ tư bản do sáp nhập doanh nghiệp, còn tập trung do tư bản hóa giá trị thặng dư',
+              'Cả hai đều làm giảm quy mô tư bản xã hội'
+            ],
+            answer: 0,
+            explanation: 'Tích tụ tư bản lấy nguồn từ giá trị thặng dư mới nên làm tăng cả tư bản xã hội; tập trung tư bản là hợp nhất các tư bản cá biệt sẵn có nên tổng tư bản xã hội không đổi.'
+          },
+          {
+            q: 'Cấu tạo hữu cơ của tư bản (c/v) được định nghĩa như thế nào?',
+            options: [
+              'Tỷ lệ giữa số lượng máy móc và số lượng công nhân',
+              'Cấu tạo giá trị của tư bản do cấu tạo kỹ thuật quyết định và phản ánh sự biến đổi của cấu tạo kỹ thuật',
+              'Tỷ lệ giữa giá trị thặng dư và tư bản ứng trước',
+              'Tỷ lệ giữa tư bản cố định và tư bản lưu động'
+            ],
+            answer: 1,
+            explanation: 'Cấu tạo hữu cơ (c/v) là cấu tạo giá trị phản ánh sự thay đổi của cấu tạo kỹ thuật, và có xu hướng ngày càng tăng khi tích lũy tư bản phát triển.'
+          },
+          {
+            q: 'Chi phí sản xuất tư bản chủ nghĩa (k) được tính bằng công thức nào?',
+            options: ['k = c + v + m', 'k = c + v', 'k = v + m', 'k = c + m'],
+            answer: 1,
+            explanation: 'Chi phí sản xuất (k = c + v) là phần giá trị bù đắp tư liệu sản xuất và sức lao động đã tiêu dùng; khi đó giá trị hàng hóa G = k + m.'
+          },
+          {
+            q: 'Tỷ suất lợi nhuận (p\') được tính theo công thức nào và quan hệ thế nào với tỷ suất giá trị thặng dư (m\')?',
+            options: [
+              'p\' = [p / (c + v)] × 100%, và luôn có p\' < m\'',
+              'p\' = (p / v) × 100%, và luôn có p\' > m\'',
+              'p\' = (p / c) × 100%, và p\' = m\'',
+              'p\' = [(c + v) / p] × 100%, và p\' < m\''
+            ],
+            answer: 0,
+            explanation: 'Tỷ suất lợi nhuận p\' = [p / (c + v)] × 100%. Do mẫu số (c + v) luôn lớn hơn v nên về lượng p\' luôn nhỏ hơn m\'.'
+          },
+          {
+            q: 'Tốc độ chu chuyển của tư bản tăng lên sẽ tác động như thế nào đến tỷ suất lợi nhuận hàng năm?',
+            options: ['Tăng lên (tỷ lệ thuận)', 'Giảm xuống (tỷ lệ nghịch)', 'Không đổi', 'Bằng 0'],
+            answer: 0,
+            explanation: 'Tốc độ chu chuyển tư bản tỷ lệ thuận với tỷ suất lợi nhuận năm vì tăng số vòng quay vốn giúp tạo ra nhiều khối lượng giá trị thặng dư hơn trong năm.'
+          },
+          {
+            q: 'Kết quả của cạnh tranh giữa các ngành trong giai đoạn tự do cạnh tranh là gì?',
+            options: [
+              'Hình thành giá trị xã hội của từng loại hàng hóa',
+              'Hình thành tỷ suất lợi nhuận bình quân, lợi nhuận bình quân và giá cả sản xuất (k + p̄)',
+              'Hình thành giá cả độc quyền cao',
+              'Hình thành giá trị thặng dư siêu ngạch'
+            ],
+            answer: 1,
+            explanation: 'Tự do di chuyển vốn giữa các ngành có tỷ suất lợi nhuận khác nhau dẫn tới san bằng thành tỷ suất lợi nhuận bình quân và chuyển hóa giá trị thành giá cả sản xuất.'
+          },
+          {
+            q: 'Khủng hoảng kinh tế trong chủ nghĩa tư bản diễn ra theo chu kỳ gồm bốn giai đoạn nào?',
+            options: [
+              'Khủng hoảng – suy giảm – phục hồi – hưng thịnh',
+              'Khủng hoảng – tiêu điều – suy giảm – hưng thịnh',
+              'Suy giảm – tiêu điều – phục hồi – hưng thịnh',
+              'Khủng hoảng – tiêu điều – phục hồi – hưng thịnh'
+            ],
+            answer: 3,
+            explanation: 'Chu kỳ kinh tế của chủ nghĩa tư bản gồm 4 giai đoạn kế tiếp nhau: Khủng hoảng → Tiêu điều → Phục hồi → Hưng thịnh.'
+          },
+          {
+            q: 'Nhà tư bản kinh doanh nông nghiệp trên ruộng đất xấu nhất và ở xa thị trường vẫn phải nộp loại địa tô nào cho địa chủ?',
+            options: ['Địa tô chênh lệch I', 'Địa tô chênh lệch II', 'Địa tô tuyệt đối', 'Không phải nộp địa tô'],
+            answer: 2,
+            explanation: 'Địa tô tuyệt đối là loại địa tô mà mọi mảnh đất (kể cả đất xấu nhất) đều phải nộp do độc quyền tư hữu ruộng đất và cấu tạo hữu cơ trong nông nghiệp thấp hơn công nghiệp.'
+          },
+          {
+            q: 'Điểm giống nhau về nguồn gốc giữa địa tô chênh lệch và địa tô tuyệt đối là gì?',
+            options: [
+              'Đều do độ màu mỡ tự nhiên của đất đai tự sinh ra',
+              'Đều có nguồn gốc từ giá trị thặng dư do lao động làm thuê trong nông nghiệp tạo ra',
+              'Đều do tư bản bất biến tạo ra',
+              'Đều do nhà nước trợ cấp cho địa chủ'
+            ],
+            answer: 1,
+            explanation: 'Cả địa tô chênh lệch và địa tô tuyệt đối đều là hình thức biểu hiện của giá trị thặng dư siêu ngạch dôi ra ngoài lợi nhuận bình quân trong nông nghiệp.'
+          }
+        ]
+      },
+      {
+        id: 'ch4',
+        shortTitle: 'Chương 4',
+        title: 'Cạnh tranh và độc quyền trong nền KTTT',
+        description: '5 đặc điểm kinh tế của độc quyền (V.I.Lênin), Cácten – Xanhđica – Tơrớt – Côngxoócxion – Cônggơlômêrát, tư bản tài chính, xuất khẩu tư bản, độc quyền nhà nước.',
+        badgeColor: 'bg-amber-100 text-amber-800',
+        questions: [
+          {
+            q: 'Chủ nghĩa tư bản độc quyền xuất hiện vào thời kỳ lịch sử nào?',
+            options: ['Thế kỷ XVI – XVII', 'Thế kỷ XVIII – đầu thế kỷ XIX', 'Cuối thế kỷ XIX – đầu thế kỷ XX', 'Sau Chiến tranh thế giới thứ hai'],
+            answer: 2,
+            explanation: 'Chủ nghĩa tư bản chuyển từ giai đoạn tự do cạnh tranh sang giai đoạn độc quyền vào cuối thế kỷ XIX – đầu thế kỷ XX.'
+          },
+          {
+            q: 'Trong các nhà kinh điển của chủ nghĩa Mác – Lênin, ai là người khái quát nguyên nhân ra đời của độc quyền bằng luận điểm: "Tự do cạnh tranh đẻ ra tập trung sản xuất và sự tập trung sản xuất này, khi phát triển tới một mức độ nhất định, lại dẫn tới độc quyền"?',
+            options: ['C. Mác', 'Ph. Ăngghen', 'V.I. Lênin', 'D. Ricardo'],
+            answer: 2,
+            explanation: 'V.I. Lênin đã kế thừa dự báo của C. Mác – Ph. Ăngghen và tổng kết sâu sắc quy luật chuyển biến từ tự do cạnh tranh sang độc quyền.'
+          },
+          {
+            q: 'Chủ nghĩa tư bản độc quyền là gì về mặt vị trí lịch sử?',
+            options: [
+              'Một phương thức sản xuất hoàn toàn mới thay thế chủ nghĩa tư bản',
+              'Một hình thái kinh tế – xã hội độc lập',
+              'Một giai đoạn phát triển của phương thức sản xuất tư bản chủ nghĩa',
+              'Thời kỳ quá độ lên chủ nghĩa xã hội'
+            ],
+            answer: 2,
+            explanation: 'Chủ nghĩa tư bản độc quyền không phải phương thức sản xuất mới mà là giai đoạn phát triển cao của phương thức sản xuất tư bản chủ nghĩa.'
+          },
+          {
+            q: 'Theo chủ nghĩa Mác – Lênin, nguyên nhân chủ yếu dẫn đến sự ra đời của chủ nghĩa tư bản độc quyền là gì?',
+            options: [
+              'Chỉ do đấu tranh giai cấp giữa công nhân và tư sản',
+              'Sự tập trung sản xuất dưới tác động của cách mạng khoa học công nghệ, cạnh tranh, khủng hoảng kinh tế và sự phát triển của hệ thống tín dụng',
+              'Chỉ do sự can thiệp hành chính của nhà nước phong kiến',
+              'Do sự suy giảm của thương mại quốc tế'
+            ],
+            answer: 1,
+            explanation: 'Dưới tác động của tiến bộ kỹ thuật, cạnh tranh gay gắt, khủng hoảng kinh tế và tín dụng thúc đẩy tích tụ – tập trung sản xuất lớn dẫn tới độc quyền.'
+          },
+          {
+            q: 'Mối quan hệ giữa độc quyền và cạnh tranh trong nền kinh tế thị trường được thể hiện như thế nào?',
+            options: [
+              'Độc quyền sinh ra từ cạnh tranh và thủ tiêu hoàn toàn cạnh tranh',
+              'Độc quyền sinh ra từ cạnh tranh, đối lập với cạnh tranh nhưng không thủ tiêu cạnh tranh mà làm cạnh tranh đa dạng và gay gắt hơn',
+              'Độc quyền làm giảm bớt mức độ khốc liệt của cạnh tranh',
+              'Cạnh tranh và độc quyền không liên quan đến nhau'
+            ],
+            answer: 1,
+            explanation: 'Độc quyền không thủ tiêu cạnh tranh mà tạo ra các hình thức cạnh tranh mới gay gắt hơn (giữa độc quyền với ngoài độc quyền, giữa các độc quyền, và trong nội bộ độc quyền).'
+          },
+          {
+            q: 'Do chiếm được vị thế độc quyền, các tổ chức độc quyền luôn áp đặt giá cả theo nguyên tắc nào?',
+            options: [
+              'Giá cả độc quyền thấp khi bán và giá cả độc quyền cao khi mua',
+              'Giá cả độc quyền cao khi bán và giá cả độc quyền thấp khi mua',
+              'Mua bán ngang bằng giá cả sản xuất xã hội',
+              'Giảm giá bán tối đa để phục vụ người tiêu dùng'
+            ],
+            answer: 1,
+            explanation: 'Tổ chức độc quyền áp đặt giá bán cao (cao hơn giá trị) và giá mua nguyên liệu/đầu vào thấp (thấp hơn giá trị) để thu lợi nhuận độc quyền cao.'
+          },
+          {
+            q: 'Nguồn gốc thực chất của lợi nhuận độc quyền cao là từ đâu?',
+            options: [
+              'Chỉ do năng suất lao động vượt trội của tổ chức độc quyền',
+              'Lao động không công của công nhân trong và ngoài xí nghiệp độc quyền, phần giá trị thặng dư của tư bản vừa và nhỏ bị thôn tính, cùng lao động của nhân dân các nước phụ thuộc',
+              'Do tiền phát hành thêm của ngân hàng trung ương',
+              'Do lưu thông tự nhiên tự sinh ra giá trị mới'
+            ],
+            answer: 1,
+            explanation: 'Lợi nhuận độc quyền cao vẫn có nguồn gốc từ lao động không công của người lao động trong và ngoài xí nghiệp độc quyền cùng sự bóc lột các chủ thể yếu thế.'
+          },
+          {
+            q: 'V.I. Lênin đã khái quát chủ nghĩa tư bản độc quyền bằng mấy đặc điểm kinh tế cơ bản?',
+            options: ['3 đặc điểm', '4 đặc điểm', '5 đặc điểm', '6 đặc điểm'],
+            answer: 2,
+            explanation: '5 đặc điểm kinh tế cơ bản của độc quyền theo V.I. Lênin gồm: (1) Tích tụ tập trung tư bản lớn; (2) Tư bản tài chính & tài phiệt; (3) Xuất khẩu tư bản; (4) Phân chia thị trường thế giới; (5) Phân chia lãnh thổ ảnh hưởng.'
+          },
+          {
+            q: 'Trình tự phát triển từ thấp đến cao của các hình thức tổ chức độc quyền cơ bản là gì?',
+            options: [
+              'Cácten – Tơrớt – Côngxoócxion – Xanhđica',
+              'Tơrớt – Cácten – Xanhđica – Côngxoócxion',
+              'Xanhđica – Cácten – Tơrớt – Côngxoócxion',
+              'Cácten – Xanhđica – Tơrớt – Côngxoócxion – Cônggơlômêrát'
+            ],
+            answer: 3,
+            explanation: 'Trình tự từ thấp đến cao: Cácten (thỏa thuận giá/sản lượng) → Xanhđica (thống nhất lưu thông) → Tơrớt (thống nhất cả sản xuất & lưu thông) → Côngxoócxion → Cônggơlômêrát.'
+          },
+          {
+            q: 'Đặc điểm phân biệt Xanhđica (Syndicate) với Cácten (Cartel) là gì?',
+            options: [
+              'Xanhđica mất cả độc lập sản xuất lẫn lưu thông',
+              'Xanhđica vẫn giữ độc lập về sản xuất nhưng mất độc lập về lưu thông (mọi việc mua bán do ban quản trị chung đảm nhận)',
+              'Xanhđica chỉ thỏa thuận về kỳ hạn thanh toán',
+              'Xanhđica liên kết hàng trăm xí nghiệp khác ngành'
+            ],
+            answer: 1,
+            explanation: 'Trong Cácten, các xí nghiệp độc lập cả sản xuất và lưu thông; lên Xanhđica, khâu lưu thông mua bán được thống nhất vào một đầu mối chung.'
+          },
+          {
+            q: 'Tơrớt (Trust) là hình thức tổ chức độc quyền thống nhất quản lý trên những mặt nào?',
+            options: [
+              'Chỉ thống nhất về giá bán và thị trường tiêu thụ',
+              'Chỉ thống nhất về khâu mua nguyên liệu đầu vào',
+              'Thống nhất cả việc sản xuất, tiêu thụ hàng hóa và tài vụ vào một ban quản trị chung (các nhà tư bản trở thành cổ đông)',
+              'Chỉ liên kết về nghiên cứu khoa học'
+            ],
+            answer: 2,
+            explanation: 'Trong Tơrớt, các xí nghiệp mất độc lập cả về sản xuất, lưu thông lẫn tài chính; chủ xí nghiệp trở thành cổ đông thu lợi nhuận theo cổ phần.'
+          },
+          {
+            q: 'Theo V.I. Lênin, "tư bản tài chính" là kết quả của quá trình nào?',
+            options: [
+              'Sự phát triển của thị trường chứng khoán phái sinh',
+              'Sự hợp nhất giữa tư bản ngân hàng của một số ít ngân hàng độc quyền lớn nhất với tư bản của những liên minh độc quyền các nhà công nghiệp',
+              'Sự sáp nhập giữa ngân hàng nhà nước và doanh nghiệp tư nhân',
+              'Sự tích lũy tiền vàng của giới quý tộc'
+            ],
+            answer: 1,
+            explanation: 'Tư bản tài chính là kết quả sự xâm nhập và hợp nhất giữa độc quyền ngân hàng và độc quyền công nghiệp.'
+          },
+          {
+            q: 'Chế độ tham dự của tư bản tài chính được thiết lập thông qua phương thức nào?',
+            options: [
+              'Quyết định hành chính trực tiếp của Chính phủ',
+              'Mua số cổ phiếu khống chế để nắm "công ty mẹ", từ đó chi phối tiếp "công ty con", "công ty cháu"',
+              'Ký kết hiệp ước quân sự giữa các quốc gia',
+              'Quốc hữu hóa toàn bộ ngân hàng tư nhân'
+            ],
+            answer: 1,
+            explanation: 'Thông qua "chế độ tham dự" (và ngày nay bổ sung "chế độ ủy nhiệm"), bằng lượng vốn nhỏ tài phiệt có thể khống chế lượng tư bản khổng lồ theo kiểu móc xích.'
+          },
+          {
+            q: 'Xuất khẩu tư bản là gì?',
+            options: [
+              'Mang hàng hóa sản xuất trong nước ra nước ngoài để bán thực hiện giá trị',
+              'Xuất khẩu giá trị (đầu tư tư bản) ra nước ngoài nhằm mục đích chiếm đoạt giá trị thặng dư và các nguồn lợi nhuận khác ở nước nhập khẩu tư bản',
+              'Xuất khẩu lao động sang các nước phát triển',
+              'Viện trợ nhân đạo không hoàn lại'
+            ],
+            answer: 1,
+            explanation: 'Nếu xuất khẩu hàng hóa là đặc trưng của CNTB tự do cạnh tranh thì xuất khẩu tư bản (đầu tư trực tiếp FDI và gián tiếp) là đặc trưng của CNTB độc quyền.'
+          },
+          {
+            q: 'Biểu hiện mới nổi bật về dòng chảy của xuất khẩu tư bản trong những thập kỷ gần đây là gì?',
+            options: [
+              'Chỉ chảy duy nhất từ các nước phát triển sang các nước thuộc địa nghèo',
+              'Đại bộ phận dòng vốn đầu tư chảy qua lại giữa các nước tư bản phát triển với nhau',
+              'Xuất khẩu tư bản giảm dần và chấm dứt hoàn toàn',
+              'Chỉ thực hiện dưới hình thức cho vay nặng lãi'
+            ],
+            answer: 1,
+            explanation: 'Ngày nay dòng vốn chủ yếu chảy qua lại giữa các nước phát triển do có ngành công nghệ cao, hàm lượng vốn lớn và ít rủi ro chính trị – hạ tầng.'
+          },
+          {
+            q: 'Trong giai đoạn hiện nay, sự phân chia lãnh thổ ảnh hưởng giữa các cường quốc tư bản thường được thực hiện thông qua hình thức mới nào?',
+            options: [
+              'Chỉ dùng chiến tranh xâm lược trực tiếp lập thuộc địa kiểu cũ',
+              'Thực hiện "chiến lược biên giới mềm", bành trướng biên giới kinh tế, ràng buộc vốn, công nghệ và chiến tranh thương mại',
+              'Chấm dứt hoàn toàn mọi tranh chấp ảnh hưởng trên thế giới',
+              'Chia đều thuộc địa theo tỷ lệ dân số'
+            ],
+            answer: 1,
+            explanation: 'Sau khi chủ nghĩa thực dân cũ sụp đổ, các cường quốc thực hiện chủ nghĩa thực dân mới và "chiến lược biên giới mềm" để chi phối kinh tế – chính trị.'
+          },
+          {
+            q: 'Chủ nghĩa tư bản độc quyền nhà nước hình thành nhằm mục đích gì?',
+            options: [
+              'Xóa bỏ chế độ tư hữu tư bản chủ nghĩa để tiến lên chủ nghĩa xã hội',
+              'Phục vụ lợi ích của đại đa số công nhân làm thuê',
+              'Phục vụ lợi ích của các tổ chức độc quyền tư nhân và tiếp tục duy trì, phát triển chủ nghĩa tư bản',
+              'Loại bỏ hoàn toàn vai trò của thị trường'
+            ],
+            answer: 2,
+            explanation: 'Độc quyền nhà nước là hình thức vận động mới của quan hệ sản xuất TBCN nhằm phục vụ lợi ích độc quyền tư nhân và cứu nguy, duy trì CNTB.'
+          },
+          {
+            q: 'Trong nền kinh tế thị trường tư bản chủ nghĩa, Nhà nước tư sản thường trực tiếp đầu tư vào những ngành nào?',
+            options: [
+              'Ngành có vốn nhỏ, thu hồi vốn nhanh, lợi nhuận siêu cao',
+              'Ngành kết cấu hạ tầng, năng lượng, giáo dục, nghiên cứu cơ bản — vốn đầu tư lớn, thu hồi vốn chậm, ít lợi nhuận',
+              'Ngành bán lẻ hàng tiêu dùng nhanh',
+              'Ngành đầu cơ chứng khoán ngắn hạn'
+            ],
+            answer: 1,
+            explanation: 'Nhà nước tư sản gánh vác các ngành hạ tầng vốn lớn, hoàn vốn chậm để mở đường và tạo điều kiện cho tư bản tư nhân kinh doanh các ngành lãi cao.'
+          },
+          {
+            q: 'Câu nói nổi tiếng của V.I. Lênin: "Hôm nay là bộ trưởng, ngày mai là chủ ngân hàng; hôm nay là chủ ngân hàng, ngày mai là bộ trưởng" phản ánh đặc trưng nào của độc quyền nhà nước?',
+            options: [
+              'Sự hình thành sở hữu nhà nước',
+              'Sự kết hợp về nhân sự giữa tổ chức độc quyền và nhà nước',
+              'Công cụ điều tiết kinh tế vĩ mô',
+              'Xuất khẩu tư bản nhà nước'
+            ],
+            answer: 1,
+            explanation: 'Câu nói minh họa sự thâm nhập, liên minh cá nhân chặt chẽ giữa các tập đoàn độc quyền (thông qua Hội chủ xí nghiệp) với bộ máy nhà nước tư sản.'
+          },
+          {
+            q: 'Cơ chế điều tiết kinh tế của chủ nghĩa tư bản độc quyền nhà nước là sự dung hợp của các yếu tố nào?',
+            options: [
+              'Chỉ có cơ chế thị trường tự do',
+              'Cơ chế thị trường, độc quyền tư nhân và sự điều tiết của nhà nước',
+              'Chỉ có mệnh lệnh hành chính của nhà nước',
+              'Sở hữu công hữu và phân phối bình quân'
+            ],
+            answer: 1,
+            explanation: 'Độc quyền nhà nước dung hợp cả 3 cơ chế: thị trường, độc quyền tư nhân và điều tiết nhà nước nhằm phục vụ lợi ích tư bản độc quyền.'
+          },
+          {
+            q: 'Một trong những tác động tích cực của độc quyền đối với nền kinh tế là gì?',
+            options: [
+              'Tạo ra khả năng to lớn trong việc nghiên cứu và triển khai khoa học kỹ thuật, thúc đẩy sản xuất lớn hiện đại',
+              'Luôn hạ giá bán hàng hóa thấp nhất cho người tiêu dùng',
+              'Xóa bỏ hoàn toàn khoảng cách giàu nghèo trong xã hội',
+              'Triệt tiêu mọi nguy cơ khủng hoảng kinh tế'
+            ],
+            answer: 0,
+            explanation: 'Nhờ tích tụ nguồn lực tài chính lớn, tổ chức độc quyền có khả năng đầu tư R&D, tăng năng suất lao động và thúc đẩy sản xuất lớn hiện đại.'
+          },
+          {
+            q: 'Vì sao độc quyền lại có thể kìm hãm sự tiến bộ kỹ thuật và phát triển kinh tế – xã hội?',
+            options: [
+              'Vì tổ chức độc quyền không có đủ vốn để nghiên cứu khoa học',
+              'Vì lợi ích độc quyền, họ chỉ ứng dụng sáng chế mới khi vị thế độc quyền không bị đe dọa, nếu không sẽ "cất kho" sáng chế để giữ giá độc quyền',
+              'Vì luật pháp cấm các công ty độc quyền đổi mới công nghệ',
+              'Vì công nhân không biết sử dụng máy móc mới'
+            ],
+            answer: 1,
+            explanation: 'Khi đang thu lợi nhuận độc quyền cao nhờ thiết bị cũ, tổ chức độc quyền thường ngại đổi mới kỹ thuật trừ khi gặp sức ép cạnh tranh đe dọa địa vị.'
+          },
+          {
+            q: 'Tác động tiêu cực của độc quyền đối với người tiêu dùng và xã hội biểu hiện rõ nhất ở điểm nào?',
+            options: [
+              'Tạo cạnh tranh không hoàn hảo, áp đặt giá bán cao, hạn chế sản lượng gây thiệt hại cho người tiêu dùng và tăng phân hóa giàu nghèo',
+              'Cung cấp quá nhiều hàng hóa miễn phí',
+              'Làm giảm chất lượng hạ tầng giao thông công cộng',
+              'Xóa bỏ hoàn toàn các doanh nghiệp vừa và nhỏ'
+            ],
+            answer: 0,
+            explanation: 'Độc quyền tạo cung cầu giả tạo, bán giá cao mua giá thấp gây thiệt hại cho xã hội và làm sâu sắc thêm phân hóa giàu nghèo.'
+          },
+          {
+            q: 'Vai trò tích cực lớn nhất của chủ nghĩa tư bản đối với lịch sử phát triển nhân loại là gì?',
+            options: [
+              'Xóa bỏ hoàn toàn chế độ bóc lột người',
+              'Thúc đẩy lực lượng sản xuất phát triển nhanh chóng, chuyển sản xuất nhỏ thành sản xuất lớn hiện đại và xã hội hóa sản xuất',
+              'Đảm bảo hòa bình vĩnh viễn cho mọi quốc gia',
+              'Thực hiện công bằng xã hội tuyệt đối'
+            ],
+            answer: 1,
+            explanation: 'CNTB có vai trò lịch sử to lớn trong phát triển LLSX (các cuộc cách mạng công nghiệp), chuyển từ sản xuất nhỏ lên sản xuất lớn hiện đại và xã hội hóa sản xuất.'
+          },
+          {
+            q: 'Nguyên nhân sâu xa quyết định giới hạn lịch sử của chủ nghĩa tư bản là gì?',
+            options: [
+              'Sự thiếu hụt tài nguyên khoáng sản trên Trái Đất',
+              'Mâu thuẫn cơ bản giữa trình độ xã hội hóa ngày càng cao của lực lượng sản xuất với quan hệ sản xuất dựa trên chiếm hữu tư nhân tư bản chủ nghĩa về tư liệu sản xuất',
+              'Tốc độ tăng dân số quá nhanh',
+              'Sự phát triển của thương mại điện tử'
+            ],
+            answer: 1,
+            explanation: 'Mâu thuẫn cơ bản giữa LLSX mang tính xã hội hóa cao và QHSX chiếm hữu tư nhân TBCN là nguyên nhân gốc rễ khiến CNTB không tồn tại vĩnh viễn.'
+          },
+          {
+            q: 'Trong giai đoạn chủ nghĩa tư bản độc quyền, quy luật giá trị có hình thức biểu hiện mới là gì?',
+            options: ['Quy luật giá cả sản xuất', 'Quy luật giá cả độc quyền', 'Quy luật lợi nhuận bình quân', 'Quy luật cung – cầu'],
+            answer: 1,
+            explanation: 'Ở giai đoạn tự do cạnh tranh, quy luật giá trị biểu hiện thành giá cả sản xuất; sang giai đoạn độc quyền, nó biểu hiện thành quy luật giá cả độc quyền.'
+          }
+        ]
+      },
+      {
+        id: 'ch5',
+        shortTitle: 'Chương 5',
+        title: 'KTTT định hướng XHCN & Quan hệ lợi ích kinh tế ở Việt Nam',
+        description: 'Tính tất yếu khách quan, đặc trưng KTTT định hướng XHCN, hoàn thiện thể chế kinh tế, các quan hệ lợi ích kinh tế và vai trò của Nhà nước.',
+        badgeColor: 'bg-emerald-100 text-emerald-800',
+        questions: [
+          {
+            q: 'Kinh tế thị trường định hướng xã hội chủ nghĩa ở Việt Nam được định nghĩa là nền kinh tế như thế nào?',
+            options: [
+              'Nền kinh tế kế hoạch hóa tập trung bao cấp do Nhà nước định giá toàn bộ',
+              'Nền kinh tế vận hành theo các quy luật của thị trường đồng thời góp phần hướng tới xác lập xã hội dân giàu, nước mạnh, dân chủ, công bằng, văn minh; có sự điều tiết của Nhà nước do Đảng Cộng sản Việt Nam lãnh đạo',
+              'Nền kinh tế thị trường tự do hoàn toàn không có sự can thiệp của Nhà nước',
+              'Nền kinh tế chỉ tồn tại duy nhất sở hữu nhà nước'
+            ],
+            answer: 1,
+            explanation: 'KTTT định hướng XHCN vừa tuân theo các quy luật khách quan của thị trường, vừa hướng tới mục tiêu "dân giàu, nước mạnh, dân chủ, công bằng, văn minh" dưới sự quản lý của Nhà nước và lãnh đạo của Đảng.'
+          },
+          {
+            q: 'Khẳng định nào dưới đây về kinh tế thị trường là đúng?',
+            options: [
+              'Kinh tế thị trường là sản phẩm riêng có của chủ nghĩa tư bản',
+              'Kinh tế thị trường là sản phẩm văn minh nhân loại, là giai đoạn phát triển cao của kinh tế hàng hóa',
+              'Mọi quốc gia trên thế giới đều áp dụng chung một mô hình kinh tế thị trường giống hệt nhau',
+              'Kinh tế thị trường đối lập hoàn toàn với mục tiêu của chủ nghĩa xã hội'
+            ],
+            answer: 1,
+            explanation: 'KTTT là thành tựu văn minh nhân loại, là phương thức phân bổ nguồn lực hiệu quả mà Việt Nam sử dụng làm công cụ xây dựng cơ sở vật chất cho CNXH.'
+          },
+          {
+            q: 'Sự tất yếu khách quan của việc phát triển kinh tế thị trường định hướng XHCN ở Việt Nam xuất phát từ mấy lý do cơ bản?',
+            options: ['2 lý do', '3 lý do', '4 lý do', '5 lý do'],
+            answer: 1,
+            explanation: '3 lý do tất yếu: (1) Phù hợp quy luật phát triển khách quan; (2) Tính ưu việt của KTTT trong thúc đẩy phát triển; (3) Phù hợp nguyện vọng của nhân dân Việt Nam.'
+          },
+          {
+            q: 'Đại hội Đại biểu toàn quốc lần thứ IX (4/2001) của Đảng xác định mô hình kinh tế tổng quát trong thời kỳ quá độ ở nước ta là gì?',
+            options: [
+              'Kinh tế hàng hóa nhiều thành phần',
+              'Kinh tế kế hoạch hóa tập trung',
+              'Kinh tế thị trường định hướng xã hội chủ nghĩa',
+              'Kinh tế tư bản nhà nước'
+            ],
+            answer: 2,
+            explanation: 'Từ Đại hội IX (2001), Đảng chính thức xác định kinh tế thị trường định hướng XHCN là mô hình kinh tế tổng quát trong suốt thời kỳ quá độ lên CNXH.'
+          },
+          {
+            q: 'Sự khác biệt căn bản về mục tiêu giữa kinh tế thị trường định hướng XHCN ở Việt Nam với kinh tế thị trường tư bản chủ nghĩa là gì?',
+            options: [
+              'Có sử dụng tiền tệ và hệ thống ngân hàng hay không',
+              'Có tồn tại cạnh tranh giữa các doanh nghiệp hay không',
+              'Là công cụ phát triển LLSX, xây dựng CSVC-KT của CNXH, nâng cao đời sống nhân dân, thực hiện "dân giàu, nước mạnh, dân chủ, công bằng, văn minh"',
+              'Có mở cửa hội nhập thương mại quốc tế hay không'
+            ],
+            answer: 2,
+            explanation: 'Khác với KTTT TBCN lấy lợi nhuận tối đa cho thiểu số tư sản làm mục đích, KTTT định hướng XHCN lấy mục tiêu vì con người, dân giàu nước mạnh làm định hướng.'
+          },
+          {
+            q: 'Về quan hệ sở hữu và thành phần kinh tế, kinh tế thị trường định hướng XHCN ở Việt Nam có đặc trưng gì?',
+            options: [
+              'Chỉ có hai thành phần kinh tế nhà nước và tập thể',
+              'Nhiều hình thức sở hữu, nhiều thành phần kinh tế; trong đó kinh tế nhà nước giữ vai trò chủ đạo, kinh tế tư nhân là một động lực quan trọng',
+              'Kinh tế tư nhân giữ vai trò chủ đạo quyết định nền kinh tế',
+              'Xóa bỏ hoàn toàn sở hữu tư nhân'
+            ],
+            answer: 1,
+            explanation: 'Nước ta có nhiều thành phần kinh tế bình đẳng trước pháp luật: kinh tế nhà nước giữ vai trò chủ đạo, kinh tế tư nhân là một động lực quan trọng.'
+          },
+          {
+            q: 'Nghị quyết Hội nghị Trung ương 5 khóa XII (Nghị quyết số 10-NQ/TW ngày 3/6/2017) xác định kinh tế tư nhân giữ vai trò gì?',
+            options: [
+              'Giữ vai trò chủ đạo của nền kinh tế',
+              'Trở thành một động lực quan trọng của nền kinh tế thị trường định hướng xã hội chủ nghĩa',
+              'Là thành phần kinh tế tạm thời trong ngắn hạn',
+              'Chỉ hoạt động trong lĩnh vực nông nghiệp'
+            ],
+            answer: 1,
+            explanation: 'Nghị quyết 10-NQ/TW (2017) khẳng định phát triển kinh tế tư nhân trở thành một động lực quan trọng của nền KTTT định hướng XHCN.'
+          },
+          {
+            q: 'Thành phần kinh tế nào nắm giữ các ngành, lĩnh vực then chốt và giữ vai trò chủ đạo trong nền kinh tế nước ta?',
+            options: ['Kinh tế tập thể', 'Kinh tế tư nhân', 'Kinh tế có vốn đầu tư nước ngoài (FDI)', 'Kinh tế nhà nước'],
+            answer: 3,
+            explanation: 'Kinh tế nhà nước nắm giữ các vị trí then chốt, là công cụ vật chất quan trọng để Nhà nước định hướng và điều tiết nền kinh tế vĩ mô.'
+          },
+          {
+            q: 'Kinh tế cá thể, hộ gia đình ở nước ta hiện nay thuộc thành phần kinh tế nào?',
+            options: ['Kinh tế tập thể', 'Kinh tế nhà nước', 'Kinh tế tư nhân', 'Kinh tế có vốn đầu tư nước ngoài'],
+            answer: 2,
+            explanation: 'Thành phần kinh tế tư nhân bao gồm kinh tế cá thể, tiểu chủ và kinh tế tư bản tư nhân.'
+          },
+          {
+            q: 'Doanh nghiệp có vốn đầu tư trực tiếp nước ngoài (FDI) thuộc thành phần kinh tế nào ở Việt Nam?',
+            options: ['Kinh tế nhà nước', 'Kinh tế tập thể', 'Kinh tế tư nhân', 'Kinh tế có vốn đầu tư nước ngoài'],
+            answer: 3,
+            explanation: 'Kinh tế có vốn đầu tư nước ngoài (FDI) là một trong các thành phần kinh tế hợp pháp của nền KTTT định hướng XHCN ở Việt Nam.'
+          },
+          {
+            q: 'Đảng Cộng sản Việt Nam lãnh đạo nền kinh tế thị trường định hướng XHCN thông qua phương thức chủ yếu nào?',
+            options: [
+              'Trực tiếp điều hành hoạt động kinh doanh của từng doanh nghiệp',
+              'Cương lĩnh, đường lối phát triển kinh tế – xã hội và các chủ trương, quyết sách lớn trong từng thời kỳ',
+              'Ban hành các bản án hành chính',
+              'Ấn định giá bán lẻ mọi mặt hàng tiêu dùng'
+            ],
+            answer: 1,
+            explanation: 'Đảng lãnh đạo bằng cương lĩnh, đường lối, chủ trương lớn; còn Nhà nước quản lý bằng pháp luật, chiến lược, quy hoạch, kế hoạch và công cụ kinh tế.'
+          },
+          {
+            q: 'Trong nền kinh tế thị trường định hướng XHCN ở Việt Nam, hình thức phân phối nào thể hiện rõ tính chất định hướng XHCN?',
+            options: [
+              'Chỉ phân phối theo vốn góp cổ phần',
+              'Phân phối theo kết quả lao động, hiệu quả kinh tế và phân phối thông qua hệ thống phúc lợi tập thể, xã hội',
+              'Phân phối cào bằng không phân biệt năng suất lao động',
+              'Chỉ phân phối theo địa vị hành chính'
+            ],
+            answer: 1,
+            explanation: 'Nước ta thực hiện nhiều hình thức phân phối, trong đó phân phối theo lao động, hiệu quả kinh tế và phúc lợi xã hội mang tính định hướng XHCN.'
+          },
+          {
+            q: 'Mối quan hệ giữa tăng trưởng kinh tế và công bằng xã hội trong KTTT định hướng XHCN ở Việt Nam được xác định như thế nào?',
+            options: [
+              'Tăng trưởng kinh tế xong mới giải quyết công bằng xã hội',
+              'Tiến bộ và công bằng xã hội vừa là điều kiện (phương tiện) bảo đảm phát triển bền vững, vừa là mục tiêu của chế độ',
+              'Công bằng xã hội chỉ là biện pháp đối phó khi có khủng hoảng',
+              'Ưu tiên tăng trưởng bằng mọi giá, chấp nhận phân hóa cực đoan'
+            ],
+            answer: 1,
+            explanation: 'Việt Nam thực hiện tiến bộ và công bằng xã hội ngay trong từng chính sách và từng bước phát triển, coi đó vừa là phương tiện vừa là mục tiêu.'
+          },
+          {
+            q: 'Thể chế kinh tế được định nghĩa chính xác là gì?',
+            options: [
+              'Chỉ là các văn bản luật do Quốc hội ban hành',
+              'Hệ thống quy tắc, pháp luật, bộ máy quản lý và cơ chế vận hành nhằm điều chỉnh hành vi của các chủ thể kinh tế, hành vi sản xuất kinh doanh và các quan hệ kinh tế',
+              'Danh sách các tập đoàn kinh tế lớn trong nước',
+              'Các quy luật tự nhiên của thị trường'
+            ],
+            answer: 1,
+            explanation: 'Thể chế kinh tế bao gồm hệ thống quy tắc/pháp luật, bộ máy quản lý/chủ thể thực hiện và cơ chế vận hành điều chỉnh các quan hệ kinh tế.'
+          },
+          {
+            q: 'Vì sao Việt Nam phải tiếp tục hoàn thiện thể chế kinh tế thị trường định hướng xã hội chủ nghĩa?',
+            options: [
+              'Do thể chế chưa đồng bộ, chưa đầy đủ, và còn kém hiệu lực, hiệu quả thực thi chưa cao',
+              'Vì Việt Nam muốn quay lại cơ chế kế hoạch hóa tập trung',
+              'Vì hệ thống thị trường ở Việt Nam đã hoàn thiện tuyệt đối',
+              'Vì không cần sự quản lý của Nhà nước nữa'
+            ],
+            answer: 0,
+            explanation: 'Thể chế KTTT định hướng XHCN ở Việt Nam mới hình thành nên còn 3 hạn chế: chưa đồng bộ, chưa đầy đủ, kém hiệu lực và hiệu quả thực thi chưa cao.'
+          },
+          {
+            q: 'Hoàn thiện thể chế về sở hữu trong nền kinh tế thị trường định hướng XHCN ở Việt Nam bao gồm mấy nội dung trọng tâm?',
+            options: ['3 nội dung', '5 nội dung', '7 nội dung', '9 nội dung'],
+            answer: 2,
+            explanation: 'Theo giáo trình KTCT Mác - Lênin, hoàn thiện thể chế về sở hữu gồm 7 nội dung cơ bản (thể chế hóa quyền tài sản, đất đai, tài nguyên, vốn nhà nước, sở hữu trí tuệ, hợp đồng, các thành phần kinh tế).'
+          },
+          {
+            q: 'Lợi ích kinh tế được hiểu như thế nào?',
+            options: [
+              'Mọi nhu cầu tinh thần của con người trong xã hội',
+              'Lợi ích vật chất, lợi ích thu được khi thực hiện các hoạt động kinh tế của con người',
+              'Chỉ là tiền lương của công chức nhà nước',
+              'Các giá trị văn hóa truyền thống của dân tộc'
+            ],
+            answer: 1,
+            explanation: 'Lợi ích kinh tế là lợi ích vật chất thu được khi con người thực hiện các hoạt động kinh tế, đóng vai trò động lực trực tiếp của các chủ thể.'
+          },
+          {
+            q: 'Về bản chất, lợi ích kinh tế phản ánh điều gì của các quan hệ kinh tế?',
+            options: [
+              'Mục đích và động cơ của các quan hệ giữa các chủ thể trong nền sản xuất xã hội',
+              'Trình độ công nghệ của doanh nghiệp',
+              'Sự phân bố địa lý của các vùng kinh tế',
+              'Thủ tục hành chính của cơ quan nhà nước'
+            ],
+            answer: 0,
+            explanation: 'Các chủ thể thiết lập quan hệ kinh tế với nhau đều nhằm hướng tới lợi ích kinh tế; do đó lợi ích kinh tế phản ánh mục đích và động cơ của các quan hệ kinh tế.'
+          },
+          {
+            q: 'Ai là người từng khẳng định: "Ở đâu không có lợi ích chung thì ở đó không thể có sự thống nhất về mục đích và cũng không thể có sự thống nhất về hành động được"?',
+            options: ['C. Mác', 'Ph. Ăngghen', 'V.I. Lênin', 'Hồ Chí Minh'],
+            answer: 1,
+            explanation: 'Đây là luận điểm nổi tiếng của Ph. Ăngghen nhấn mạnh vai trò gắn kết của lợi ích chung đối với sự thống nhất hành động.'
+          },
+          {
+            q: 'Quan hệ lợi ích kinh tế giữa người lao động và người sử dụng lao động có tính chất như thế nào?',
+            options: [
+              'Hoàn toàn thống nhất, không bao giờ có mâu thuẫn',
+              'Hoàn toàn đối kháng, không thể hợp tác',
+              'Vừa thống nhất (cùng tạo ra và hưởng thành quả sản xuất), vừa mâu thuẫn (tại một thời điểm tiền lương tăng có thể làm lợi nhuận giảm)',
+              'Chỉ phụ thuộc vào ý muốn chủ quan của chủ doanh nghiệp'
+            ],
+            answer: 2,
+            explanation: 'Người lao động và người sử dụng lao động vừa thống nhất (cần nhau để sản xuất có lãi và có việc làm) vừa mâu thuẫn trong phân chia thu nhập.'
+          },
+          {
+            q: 'Để bảo vệ lợi ích kinh tế hợp pháp của mình trong quan hệ lao động, người lao động thường thành lập tổ chức nào?',
+            options: ['Hiệp hội doanh nghiệp', 'Công đoàn', 'Phòng thương mại và công nghiệp', 'Hội đồng quản trị'],
+            answer: 1,
+            explanation: 'Người lao động thành lập tổ chức Công đoàn, còn người sử dụng lao động thành lập các nghiệp đoàn, hội nghề nghiệp để bảo vệ lợi ích theo pháp luật.'
+          },
+          {
+            q: 'Có mấy nhân tố chủ yếu ảnh hưởng đến quan hệ lợi ích kinh tế trong nền kinh tế thị trường?',
+            options: ['2 nhân tố', '3 nhân tố', '4 nhân tố', '5 nhân tố'],
+            answer: 2,
+            explanation: '4 nhân tố ảnh hưởng: (1) Trình độ phát triển của LLSX; (2) Địa vị chủ thể trong QHSX; (3) Chính sách phân phối thu nhập của Nhà nước; (4) Hội nhập quốc tế.'
+          },
+          {
+            q: 'Trong nền kinh tế thị trường tồn tại mấy quan hệ lợi ích kinh tế cơ bản?',
+            options: ['2 quan hệ', '3 quan hệ', '4 quan hệ', '6 quan hệ'],
+            answer: 2,
+            explanation: '4 quan hệ cơ bản: (1) Người lao động – người sử dụng lao động; (2) Giữa những người sử dụng lao động; (3) Giữa những người lao động; (4) Cá nhân – lợi ích nhóm – xã hội.'
+          },
+          {
+            q: 'Quan điểm xử lý đúng đắn đối với "lợi ích nhóm" và "nhóm lợi ích" trong nền kinh tế thị trường định hướng XHCN là gì?',
+            options: [
+              'Cấm tuyệt đối mọi hình thức liên kết nhóm trong kinh doanh',
+              'Nếu phù hợp với lợi ích quốc gia, không gây tổn hại lợi ích khác thì tôn trọng, bảo vệ; nếu mâu thuẫn lợi ích quốc gia, lạm dụng quyền lực công thì kiên quyết ngăn chặn',
+              'Khuyến khích mọi nhóm lợi ích chi phối chính sách nhà nước',
+              'Chỉ bảo vệ lợi ích nhóm của doanh nghiệp lớn'
+            ],
+            answer: 1,
+            explanation: 'Liên kết nhóm hợp pháp góp phần phát triển kinh tế được bảo vệ; nhưng "lợi ích nhóm" tiêu cực móc ngoặc quyền lực công trục lợi phải bị ngăn chặn.'
+          },
+          {
+            q: 'Nguyên tắc quan trọng nhất khi Nhà nước giải quyết những mâu thuẫn phát sinh trong quan hệ lợi ích kinh tế là gì?',
+            options: [
+              'Chỉ lắng nghe ý kiến của phía doanh nghiệp',
+              'Phải có sự tham gia của các bên liên quan, có nhân nhượng và đặt lợi ích đất nước lên trên hết',
+              'Trì hoãn giải quyết để thị trường tự xử lý hoàn toàn',
+              'Ưu tiên lợi ích cục bộ của địa phương trước lợi ích quốc gia'
+            ],
+            answer: 1,
+            explanation: 'Giải quyết mâu thuẫn lợi ích cần kịp thời, có đối thoại – nhân nhượng giữa các bên và luôn đặt lợi ích quốc gia – dân tộc lên trên hết.'
+          }
+        ]
+      },
+      {
+        id: 'ch6',
+        shortTitle: 'Chương 6',
+        title: 'CNH, HĐH và Hội nhập kinh tế quốc tế của Việt Nam',
+        description: '4 cuộc cách mạng công nghiệp (1.0 – 4.0), mô hình CNH cổ điển – Liên Xô – Nhật Bản/NICs, kinh tế tri thức, hội nhập kinh tế quốc tế & nền kinh tế độc lập tự chủ.',
+        badgeColor: 'bg-purple-100 text-purple-800',
+        questions: [
+          {
+            q: 'Cuộc cách mạng công nghiệp lần thứ nhất (1.0) khởi phát từ quốc gia nào và vào thời gian nào?',
+            options: [
+              'Từ nước Pháp, đầu thế kỷ XVII',
+              'Từ nước Anh, bắt đầu từ giữa thế kỷ XVIII đến giữa thế kỷ XIX',
+              'Từ nước Đức, cuối thế kỷ XIX',
+              'Từ nước Mỹ, đầu thế kỷ XX'
+            ],
+            answer: 1,
+            explanation: 'CMCN 1.0 khởi phát từ nước Anh (giữa thế kỷ XVIII – giữa thế kỷ XIX), bắt đầu từ ngành dệt với cơ giới hóa sử dụng năng lượng nước và hơi nước.'
+          },
+          {
+            q: 'Nghiên cứu về cách mạng công nghiệp lần thứ nhất, C. Mác đã khái quát tính quy luật phát triển qua ba giai đoạn nào?',
+            options: [
+              'Sản xuất giản đơn, cơ khí hóa và tự động hóa',
+              'Hiệp tác giản đơn, công trường thủ công và đại công nghiệp',
+              'Công trường thủ công, điện khí hóa và kinh tế tri thức',
+              'Nông nghiệp, công nghiệp nhẹ và công nghiệp nặng'
+            ],
+            answer: 1,
+            explanation: 'C. Mác khái quát 3 giai đoạn phát triển năng suất và xã hội hóa lao động: Hiệp tác giản đơn → Công trường thủ công → Đại công nghiệp.'
+          },
+          {
+            q: 'Nội dung cốt lõi của cuộc cách mạng công nghiệp lần thứ hai (2.0, cuối thế kỷ XIX – đầu thế kỷ XX) là gì?',
+            options: [
+              'Sử dụng năng lượng hơi nước và máy dệt thủ công',
+              'Sử dụng năng lượng điện và động cơ điện, tạo dây chuyền sản xuất chuyên môn hóa cao và sản xuất hàng loạt',
+              'Phát minh ra trí tuệ nhân tạo và dữ liệu lớn',
+              'Phát minh ra máy tính cá nhân và mạng Internet'
+            ],
+            answer: 1,
+            explanation: 'CMCN 2.0 chuyển nền sản xuất cơ khí sang điện – cơ khí với động cơ điện, động cơ đốt trong và dây chuyền sản xuất hàng loạt.'
+          },
+          {
+            q: 'Đặc trưng cơ bản của cuộc cách mạng công nghiệp lần thứ ba (3.0, từ đầu thập niên 1960 đến cuối thế kỷ XX) là gì?',
+            options: [
+              'Cơ giới hóa bằng máy hơi nước',
+              'Sự xuất hiện công nghệ thông tin, tự động hóa sản xuất (chất bán dẫn, máy tính, Internet)',
+              'Liên kết thế giới thực và thế giới ảo qua IoT và AI',
+              'Kỹ thuật luyện gang bằng than cốc'
+            ],
+            answer: 1,
+            explanation: 'CMCN 3.0 gắn với tiến bộ hạ tầng điện tử, chất bán dẫn, siêu máy tính, máy tính cá nhân và Internet, đưa sản xuất sang tự động hóa.'
+          },
+          {
+            q: 'Thuật ngữ "Cách mạng công nghiệp lần thứ tư" (4.0) được đề cập lần đầu tiên ở đâu và vào năm nào?',
+            options: [
+              'Tại Thung lũng Silicon (Mỹ), năm 2008',
+              'Tại Hội chợ triển lãm công nghệ Hannover (CHLB Đức), năm 2011',
+              'Tại Diễn đàn kinh tế Tokyo (Nhật Bản), năm 2015',
+              'Tại Hội nghị thượng đỉnh Paris (Pháp), năm 2012'
+            ],
+            answer: 1,
+            explanation: 'CMCN 4.0 được nhắc tới lần đầu tại Hội chợ triển lãm công nghệ Hannover (Đức) năm 2011 và đưa vào chiến lược quốc gia của Đức năm 2012.'
+          },
+          {
+            q: 'Cuộc cách mạng công nghiệp 4.0 dựa trên "ba trụ cột" chính là những lĩnh vực nào?',
+            options: [
+              'Trí tuệ nhân tạo, công nghệ nano và vật lý',
+              'Công nghệ nano, công nghệ sinh học và điện – điện tử',
+              'Năng lượng tái tạo, kỹ thuật số và công nghệ sinh học',
+              'Kỹ thuật số, công nghệ sinh học và vật lý'
+            ],
+            answer: 3,
+            explanation: 'CMCN 4.0 kết nối thế giới thực và ảo dựa trên 3 trụ cột chính: Kỹ thuật số (AI, IoT, Big Data), Công nghệ sinh học và Vật lý (robot thế hệ mới, in 3D, vật liệu mới).'
+          },
+          {
+            q: 'Ai đã đưa ra dự báo: "Theo đà phát triển của đại công nghiệp, việc tạo ra của cải sẽ trở nên ít phụ thuộc vào thời gian lao động và số lượng lao động đã chi phí mà phụ thuộc vào việc ứng dụng khoa học ấy vào sản xuất"?',
+            options: ['D. Ricardo', 'A. Smith', 'V.I. Lênin', 'C. Mác'],
+            answer: 3,
+            explanation: 'C. Mác đã dự báo thiên tài về vai trò của khoa học trở thành lực lượng sản xuất trực tiếp trong nền đại công nghiệp hiện đại.'
+          },
+          {
+            q: 'Có mấy mô hình công nghiệp hóa tiêu biểu trên thế giới được đề cập trong giáo trình?',
+            options: ['2 mô hình', '3 mô hình', '4 mô hình', '5 mô hình'],
+            answer: 1,
+            explanation: '3 mô hình tiêu biểu: (1) Mô hình CNH cổ điển (Anh); (2) Mô hình CNH kiểu Liên Xô (cũ); (3) Mô hình CNH của Nhật Bản và các nước công nghiệp mới (NICs).'
+          },
+          {
+            q: 'Quá trình công nghiệp hóa của các nước tư bản cổ điển (tiêu biểu là nước Anh) diễn ra trong thời gian trung bình bao lâu?',
+            options: ['20 – 30 năm', '40 – 50 năm', '60 – 80 năm', '90 – 100 năm'],
+            answer: 2,
+            explanation: 'Công nghiệp hóa cổ điển bắt đầu từ công nghiệp nhẹ (ngành dệt) và diễn ra tuần tự trong khoảng 60 – 80 năm.'
+          },
+          {
+            q: 'Đặc điểm của mô hình công nghiệp hóa kiểu Liên Xô (cũ) bắt đầu từ đầu những năm 1930 là gì?',
+            options: [
+              'Bắt đầu từ công nghiệp nhẹ (ngành dệt) trong thời gian 60 – 80 năm',
+              'Ưu tiên phát triển công nghiệp nặng (nhất là cơ khí chế tạo máy) thông qua cơ chế kế hoạch hóa tập trung, mệnh lệnh',
+              'Đẩy mạnh xuất khẩu hàng tiêu dùng thay thế nhập khẩu',
+              'Hoàn toàn dựa vào vốn đầu tư trực tiếp nước ngoài (FDI)'
+            ],
+            answer: 1,
+            explanation: 'Mô hình Liên Xô ưu tiên phát triển công nghiệp nặng với vai trò quyết định của Nhà nước và cơ chế kế hoạch hóa tập trung.'
+          },
+          {
+            q: 'Bài học nổi bật từ mô hình công nghiệp hóa của Nhật Bản và các nước công nghiệp mới (NICs) là gì?',
+            options: [
+              'Phải mất ít nhất 80 năm để tự nghiên cứu lại toàn bộ kỹ thuật từ đầu',
+              'Chiến lược công nghiệp hóa rút ngắn (20 – 30 năm), đẩy mạnh xuất khẩu, tận dụng lợi thế khoa học công nghệ hiện đại của các nước đi trước kết hợp nguồn lực trong nước',
+              'Đóng cửa thị trường hoàn toàn với nước ngoài',
+              'Chỉ phát triển nông nghiệp thuần túy'
+            ],
+            answer: 1,
+            explanation: 'Nhật Bản và các nước NICs thực hiện CNH rút ngắn bằng cách tiếp thu công nghệ hiện đại từ nước đi trước, kết hợp nghiên cứu chế tạo và đẩy mạnh xuất khẩu.'
+          },
+          {
+            q: 'Để tiếp thu và phát triển khoa học – công nghệ mới, hiện đại, các nước kém phát triển thực hiện bằng mấy con đường cơ bản?',
+            options: ['2 con đường', '3 con đường', '4 con đường', '5 con đường'],
+            answer: 1,
+            explanation: 'Gồm 3 con đường: (1) Đầu tư nghiên cứu chế tạo dần dần; (2) Tiếp nhận chuyển giao công nghệ từ nước phát triển; (3) Kết hợp công nghệ nhiều tầng (vừa chuyển giao vừa nghiên cứu chế tạo).'
+          },
+          {
+            q: 'Công nghiệp hóa, hiện đại hóa ở Việt Nam có mấy đặc điểm chủ yếu?',
+            options: ['2 đặc điểm', '3 đặc điểm', '4 đặc điểm', '5 đặc điểm'],
+            answer: 2,
+            explanation: '4 đặc điểm: (1) Theo định hướng XHCN; (2) Gắn với phát triển kinh tế tri thức; (3) Trong điều kiện KTTT định hướng XHCN; (4) Trong bối cảnh toàn cầu hóa và hội nhập kinh tế quốc tế.'
+          },
+          {
+            q: 'Đảng và Nhà nước ta xác định nhiệm vụ trung tâm trong suốt thời kỳ quá độ lên chủ nghĩa xã hội là gì?',
+            options: [
+              'Phát triển nông nghiệp tự cung tự cấp',
+              'Công nghiệp hóa, hiện đại hóa đất nước',
+              'Chỉ tập trung phát triển du lịch',
+              'Hạn chế ứng dụng công nghệ cao'
+            ],
+            answer: 1,
+            explanation: 'CNH, HĐH là nhiệm vụ trung tâm nhằm xây dựng cơ sở vật chất – kỹ thuật của CNXH, phát triển LLSX và rút ngắn khoảng cách tụt hậu.'
+          },
+          {
+            q: 'Theo Tổ chức Hợp tác và Phát triển Kinh tế (OECD), "nền kinh tế tri thức" là gì?',
+            options: [
+              'Nền kinh tế chỉ dựa vào khai thác tài nguyên khoáng sản thô',
+              'Nền kinh tế trong đó sự sản sinh ra, phổ cập và sử dụng tri thức giữ vai trò quyết định nhất đối với sự phát triển kinh tế, tạo ra của cải và nâng cao chất lượng cuộc sống',
+              'Nền kinh tế chỉ dành riêng cho các viện nghiên cứu',
+              'Nền kinh tế không cần sản xuất vật chất'
+            ],
+            answer: 1,
+            explanation: 'Trong kinh tế tri thức, tri thức trở thành lực lượng sản xuất trực tiếp, là nguồn lực quan trọng hàng đầu quyết định sự tăng trưởng và phát triển.'
+          },
+          {
+            q: 'Trong nền kinh tế tri thức, yếu tố nào trở thành tài nguyên quan trọng nhất?',
+            options: ['Tài nguyên khoáng sản thô', 'Đất đai nông nghiệp truyền thống', 'Thông tin (và tri thức)', 'Lao động phổ thông chưa qua đào tạo'],
+            answer: 2,
+            explanation: 'Trong nền kinh tế tri thức, thông tin trở thành tài nguyên quan trọng nhất và lao động tri thức chiếm tỷ trọng cao (70–90%).'
+          },
+          {
+            q: 'Chuyển dịch cơ cấu ngành kinh tế theo hướng hiện đại, hợp lý và hiệu quả trong quá trình CNH, HĐH có xu hướng như thế nào?',
+            options: [
+              'Tăng tỷ trọng ngành nông nghiệp, giảm tỷ trọng công nghiệp và dịch vụ',
+              'Tăng tỷ trọng ngành công nghiệp và dịch vụ, giảm tỷ trọng ngành nông nghiệp trong GDP',
+              'Giữ nguyên tỷ trọng các ngành như cũ',
+              'Xóa bỏ hoàn toàn sản xuất nông nghiệp'
+            ],
+            answer: 1,
+            explanation: 'Chuyển dịch cơ cấu ngành hiện đại là tăng tỷ trọng công nghiệp và dịch vụ, giảm tỷ trọng nông nghiệp trong GDP (trong khi giá trị tuyệt đối của nông nghiệp vẫn tăng).'
+          },
+          {
+            q: 'Hội nhập kinh tế quốc tế của một quốc gia được định nghĩa như thế nào?',
+            options: [
+              'Quá trình quốc gia đó thực hiện gắn kết nền kinh tế của mình với nền kinh tế thế giới dựa trên sự chia sẻ lợi ích, đồng thời tuân thủ các chuẩn mực quốc tế chung',
+              'Quá trình xóa bỏ hoàn toàn biên giới và chủ quyền quốc gia',
+              'Quá trình phụ thuộc hoàn toàn vào các tập đoàn nước ngoài',
+              'Chỉ là hoạt động xuất khẩu nguyên liệu thô'
+            ],
+            answer: 0,
+            explanation: 'Hội nhập kinh tế quốc tế là gắn kết nền kinh tế quốc gia với kinh tế thế giới trên nguyên tắc chia sẻ lợi ích và tuân thủ chuẩn mực quốc tế chung.'
+          },
+          {
+            q: 'Các cấp độ hội nhập kinh tế quốc tế sắp xếp theo trình tự từ thấp đến cao là gì?',
+            options: [
+              'Thỏa thuận thương mại ưu đãi (PTA) → Khu vực mậu dịch tự do (FTA) → Liên minh thuế quan (CU) → Thị trường chung → Liên minh kinh tế - tiền tệ',
+              'Liên minh thuế quan (CU) → FTA → PTA → Thị trường chung → Liên minh tiền tệ',
+              'Thị trường chung → FTA → PTA → Liên minh thuế quan',
+              'FTA → PTA → Thị trường chung → Liên minh thuế quan'
+            ],
+            answer: 0,
+            explanation: 'Tiến trình hội nhập đi từ thấp đến cao: PTA → FTA → CU → Thị trường chung → Liên minh kinh tế - tiền tệ (như EU).'
+          },
+          {
+            q: 'Một trong những tác động tiêu cực mà các nước đang phát triển cần cảnh giác khi hội nhập kinh tế quốc tế là gì?',
+            options: [
+              'Có quá nhiều cơ hội tiếp cận công nghệ tiên tiến',
+              'Nguy cơ trở thành bãi thải công nghiệp và công nghệ thấp, cạn kiệt tài nguyên, hủy hoại môi trường và gia tăng sự phụ thuộc bên ngoài',
+              'Năng lực cạnh tranh của doanh nghiệp trong nước tăng quá nhanh',
+              'Người tiêu dùng được hưởng sản phẩm đa dạng hơn'
+            ],
+            answer: 1,
+            explanation: 'Nếu hội nhập thiếu chiến lược, nước đang phát triển dễ rơi vào khâu giá trị gia tăng thấp, ô nhiễm môi trường, lệ thuộc thị trường và phân hóa giàu nghèo.'
+          },
+          {
+            q: 'Nền kinh tế độc lập, tự chủ được hiểu như thế nào?',
+            options: [
+              'Nền kinh tế đóng cửa, tự cung tự cấp, không giao thương với bên ngoài',
+              'Nền kinh tế không bị lệ thuộc, phụ thuộc vào nước khác, người khác hoặc tổ chức kinh tế nào về đường lối, chính sách phát triển; không bị áp đặt, khống chế làm tổn hại chủ quyền và lợi ích dân tộc',
+              'Nền kinh tế từ chối mọi nguồn vốn đầu tư nước ngoài',
+              'Nền kinh tế chỉ sản xuất hàng hóa phục vụ nội địa'
+            ],
+            answer: 1,
+            explanation: 'Độc lập, tự chủ không phải là biệt lập đóng cửa, mà là tự chủ về đường lối, chính sách và năng lực nội sinh, không bị lệ thuộc hay khống chế từ bên ngoài.'
+          },
+          {
+            q: 'Để xây dựng thành công nền kinh tế độc lập, tự chủ đi đôi với tích cực, chủ động hội nhập kinh tế quốc tế, Việt Nam cần thực hiện mấy biện pháp cơ bản?',
+            options: ['3 biện pháp', '4 biện pháp', '5 biện pháp', '6 biện pháp'],
+            answer: 2,
+            explanation: 'Gồm 5 biện pháp: (1) Hoàn thiện đường lối; (2) Đẩy mạnh CNH, HĐH; (3) Đẩy mạnh kinh tế đối ngoại, hội nhập; (4) Tăng năng lực cạnh tranh; (5) Kết hợp kinh tế với quốc phòng, an ninh, đối ngoại.'
+          },
+          {
+            q: 'Mối quan hệ giữa độc lập, tự chủ và hội nhập kinh tế quốc tế ở Việt Nam là mối quan hệ như thế nào?',
+            options: [
+              'Đối lập, loại trừ lẫn nhau',
+              'Quan hệ biện chứng: độc lập tự chủ là cơ sở để hội nhập có hiệu quả (không bị "hòa tan"), và hội nhập hiệu quả tạo điều kiện giữ vững độc lập tự chủ',
+              'Hoàn toàn tách rời nhau',
+              'Chỉ cần hội nhập mà không cần độc lập tự chủ'
+            ],
+            answer: 1,
+            explanation: 'Độc lập tự chủ và hội nhập quốc tế có quan hệ biện chứng, vừa là tiền đề vừa bổ sung cho nhau, tránh hai thái cực khép kín hoặc lệ thuộc.'
+          },
+          {
+            q: 'Về mối quan hệ giữa độc lập, tự chủ và hội nhập quốc tế, Nghị quyết Trung ương 8 khóa IX nhấn mạnh điều gì?',
+            options: [
+              'Độc lập dân tộc và chủ nghĩa xã hội là mục tiêu cơ bản của cách mạng và cũng là lợi ích căn bản của quốc gia',
+              'Hội nhập quốc tế chỉ giới hạn trong khu vực Đông Nam Á',
+              'Tạm gác mục tiêu độc lập tự chủ để ưu tiên tăng trưởng ngắn hạn',
+              'Chỉ hợp tác song phương, không tham gia tổ chức đa phương'
+            ],
+            answer: 0,
+            explanation: 'Nghị quyết Trung ương 8 khóa IX khẳng định độc lập dân tộc và CNXH là mục tiêu cơ bản và lợi ích căn bản của quốc gia, kết hợp sức mạnh dân tộc với sức mạnh thời đại.'
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // STATE MANAGEMENT
+    // =========================================================================
+    let state = {
+      mode: 'chapter', // 'chapter' | 'mixed' | 'wrong'
+      currentChapterId: null,
+      quizTitle: '',
+      quizBadge: '',
+      questions: [],
+      currentIndex: 0,
+      correctCount: 0,
+      wrongCount: 0,
+      answeredCurrent: false,
+      wrongHistory: [], // stores question objects answered incorrectly in current session
+      allSessionWrong: new Map() // unique wrong questions across session keyed by question text
+    };
+
+    const OPTION_LABELS = ['A', 'B', 'C', 'D'];
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    function init() {
+      renderHomeChapters();
+      renderQuickNavPills();
+      setupKeyboardShortcuts();
+    }
+
+    function renderHomeChapters() {
+      const grid = document.getElementById('chapter-grid');
+      grid.innerHTML = CHAPTERS.map(ch => `
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 hover:border-[#0F2342]/40 hover:shadow-md transition flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-3 py-1 rounded-lg text-xs font-bold ${ch.badgeColor}">
+                ${ch.shortTitle}
+              </span>
+              <span class="text-xs font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full">
+                ${ch.questions.length} câu hỏi
+              </span>
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-900 group-hover:text-[#0F2342] transition">
+              ${ch.title}
+            </h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+              ${ch.description}
+            </p>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between">
+            <span class="text-xs text-slate-400 font-medium">Có giải thích ngắn gọn</span>
+            <button onclick="startChapterQuiz('${ch.id}')" class="px-4 py-2.5 rounded-xl bg-[#0F2342] hover:bg-[#1a3a6c] text-white text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+              <span>Luyện chương này</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderQuickNavPills() {
+      const container = document.getElementById('quick-chapter-pills');
+      const chapterPills = CHAPTERS.map(ch => `
+        <button onclick="startChapterQuiz('${ch.id}')" data-pill="${ch.id}" class="quick-pill px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 font-medium transition">
+          ${ch.shortTitle} (${ch.questions.length})
+        </button>
+      `).join('');
+
+      container.innerHTML = chapterPills + `
+        <button onclick="startMixedQuiz()" data-pill="mixed" class="quick-pill px-3 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 font-medium transition">
+          Ngẫu nhiên (30)
+        </button>
+        <button onclick="startAllChaptersQuiz()" data-pill="all" class="quick-pill px-3 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 text-sky-200 font-medium transition">
+          Tất cả Ch.3–6
+        </button>
+      `;
+    }
+
+    function updateQuickNavHighlight(activeKey) {
+      document.querySelectorAll('.quick-pill').forEach(btn => {
+        if (btn.dataset.pill === activeKey) {
+          btn.classList.add('ring-2', 'ring-emerald-400', 'bg-white/25', 'text-white');
+        } else {
+          btn.classList.remove('ring-2', 'ring-emerald-400', 'bg-white/25', 'text-white');
+        }
+      });
+    }
+
+    // =========================================================================
+    // QUIZ START & FLOW
+    // =========================================================================
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function prepareQuestionOptions(qObj) {
+      const shouldShuffleOpt = document.getElementById('toggle-shuffle-opt')?.checked ?? false;
+      if (!shouldShuffleOpt) return { ...qObj };
+      const indexed = qObj.options.map((text, idx) => ({
+        text,
+        isCorrect: idx === qObj.answer
+      }));
+      const shuffled = shuffleArray(indexed);
+      return {
+        ...qObj,
+        options: shuffled.map(item => item.text),
+        answer: shuffled.findIndex(item => item.isCorrect)
+      };
+    }
+
+    function startChapterQuiz(chapterId) {
+      const chapter = CHAPTERS.find(c => c.id === chapterId);
+      if (!chapter) return;
+
+      const shouldShuffle = document.getElementById('toggle-shuffle-q')?.checked ?? true;
+      const qList = chapter.questions.map(q => prepareQuestionOptions({ ...q, chapterName: chapter.shortTitle }));
+
+      state.mode = 'chapter';
+      state.currentChapterId = chapterId;
+      state.quizBadge = chapter.shortTitle;
+      state.quizTitle = chapter.title;
+      state.questions = shouldShuffle ? shuffleArray(qList) : qList;
+      resetProgressAndShowQuiz();
+      updateQuickNavHighlight(chapterId);
+    }
+
+    function startMixedQuiz() {
+      const allQuestions = [];
+      CHAPTERS.forEach(ch => {
+        ch.questions.forEach(q => {
+          allQuestions.push(prepareQuestionOptions({ ...q, chapterName: ch.shortTitle }));
+        });
+      });
+
+      const picked = shuffleArray(allQuestions).slice(0, 30);
+      state.mode = 'mixed';
+      state.currentChapterId = null;
+      state.quizBadge = 'Ôn tập tổng hợp';
+      state.quizTitle = 'Trộn ngẫu nhiên 30 câu từ Chương 3 đến Chương 6';
+      state.questions = picked;
+      resetProgressAndShowQuiz();
+      updateQuickNavHighlight('mixed');
+    }
+
+    function startAllChaptersQuiz() {
+      const shouldShuffle = document.getElementById('toggle-shuffle-q')?.checked ?? true;
+      const allQuestions = [];
+      CHAPTERS.forEach(ch => {
+        ch.questions.forEach(q => {
+          allQuestions.push(prepareQuestionOptions({ ...q, chapterName: ch.shortTitle }));
+        });
+      });
+
+      state.mode = 'all';
+      state.currentChapterId = null;
+      state.quizBadge = 'Trọn bộ Chương 3 – 6';
+      state.quizTitle = `Toàn bộ ${allQuestions.length} câu hỏi trọng tâm (Chương 3, 4, 5, 6)`;
+      state.questions = shouldShuffle ? shuffleArray(allQuestions) : allQuestions;
+      resetProgressAndShowQuiz();
+      updateQuickNavHighlight('all');
+    }
+
+    function retryWrongQuestions() {
+      if (state.wrongHistory.length === 0) return;
+      state.mode = 'wrong';
+      state.quizBadge = 'Ôn lại câu sai';
+      state.quizTitle = `Luyện lại ${state.wrongHistory.length} câu trả lời chưa chính xác`;
+      state.questions = shuffleArray([...state.wrongHistory]);
+      resetProgressAndShowQuiz();
+      updateQuickNavHighlight('');
+    }
+
+    function restartCurrentQuiz() {
+      if (state.mode === 'chapter' && state.currentChapterId) {
+        startChapterQuiz(state.currentChapterId);
+      } else if (state.mode === 'mixed') {
+        startMixedQuiz();
+      } else if (state.mode === 'all') {
+        startAllChaptersQuiz();
+      } else {
+        state.questions = shuffleArray([...state.questions]);
+        resetProgressAndShowQuiz();
+      }
+    }
+
+    function resetProgressAndShowQuiz() {
+      state.currentIndex = 0;
+      state.correctCount = 0;
+      state.wrongCount = 0;
+      state.answeredCurrent = false;
+      state.wrongHistory = [];
+
+      document.getElementById('view-home').classList.add('hidden');
+      document.getElementById('view-summary').classList.add('hidden');
+      document.getElementById('view-quiz').classList.remove('hidden');
+      document.getElementById('btn-home-nav').classList.remove('hidden');
+      document.getElementById('quick-nav-bar').classList.remove('hidden');
+
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goHome() {
+      document.getElementById('view-quiz').classList.add('hidden');
+      document.getElementById('view-summary').classList.add('hidden');
+      document.getElementById('view-home').classList.remove('hidden');
+      document.getElementById('btn-home-nav').classList.add('hidden');
+      document.getElementById('quick-nav-bar').classList.add('hidden');
+
+      const statusEl = document.getElementById('wrong-bank-status');
+      if (state.allSessionWrong.size > 0) {
+        statusEl.innerHTML = `<span class="text-rose-600 font-semibold">Đang ghi nhận ${state.allSessionWrong.size} câu từng làm sai trong phiên</span>`;
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // QUESTION RENDERING & ANSWER CHECKING
+    // =========================================================================
+    function renderQuestion() {
+      const qObj = state.questions[state.currentIndex];
+      const total = state.questions.length;
+      state.answeredCurrent = false;
+
+      // Update headers & counters
+      document.getElementById('quiz-chapter-badge').textContent = state.quizBadge;
+      document.getElementById('quiz-chapter-title').textContent = state.quizTitle;
+      document.getElementById('stat-correct').textContent = state.correctCount;
+      document.getElementById('stat-wrong').textContent = state.wrongCount;
+      document.getElementById('stat-current').textContent = state.currentIndex + 1;
+      document.getElementById('stat-total').textContent = total;
+      document.getElementById('question-number-pill').textContent = `Câu ${state.currentIndex + 1} / ${total}`;
+      document.getElementById('question-origin-tag').textContent = qObj.chapterName ? `• ${qObj.chapterName}` : '';
+
+      const progressPct = Math.round((state.currentIndex / total) * 100);
+      document.getElementById('quiz-progress-bar').style.width = `${progressPct}%`;
+
+      // Question text
+      document.getElementById('question-text').textContent = qObj.q;
+
+      // Hide feedback & reset Next button
+      const feedbackBox = document.getElementById('feedback-box');
+      feedbackBox.classList.add('hidden');
+
+      const nextBtn = document.getElementById('btn-next');
+      nextBtn.disabled = true;
+      document.getElementById('btn-next-label').textContent =
+        state.currentIndex === total - 1 ? 'Xem kết quả tổng kết' : 'Câu tiếp theo';
+
+      // Render 4 options
+      const container = document.getElementById('options-container');
+      container.innerHTML = qObj.options.map((optText, idx) => `
+        <button
+          type="button"
+          onclick="selectOption(${idx})"
+          data-idx="${idx}"
+          class="option-btn w-full text-left p-4 rounded-xl border-2 border-slate-200 bg-white hover:border-[#0F2342] hover:bg-slate-50/80 flex items-start gap-3.5 group focus:outline-none"
+        >
+          <span class="opt-letter w-8 h-8 rounded-lg bg-slate-100 text-slate-700 group-hover:bg-[#0F2342] group-hover:text-white font-bold text-sm flex items-center justify-center shrink-0 transition">
+            ${OPTION_LABELS[idx]}
+          </span>
+          <span class="opt-text text-sm sm:text-base font-medium text-slate-800 pt-1 leading-snug flex-1">
+            ${optText}
+          </span>
+          <span class="opt-status-icon hidden text-lg font-extrabold pt-0.5 shrink-0"></span>
+        </button>
+      `).join('');
+    }
+
+    function selectOption(selectedIdx) {
+      if (state.answeredCurrent) return;
+      state.answeredCurrent = true;
+
+      const qObj = state.questions[state.currentIndex];
+      const correctIdx = qObj.answer;
+      const isCorrect = selectedIdx === correctIdx;
+
+      // Update counters
+      if (isCorrect) {
+        state.correctCount++;
+        document.getElementById('stat-correct').textContent = state.correctCount;
+      } else {
+        state.wrongCount++;
+        document.getElementById('stat-wrong').textContent = state.wrongCount;
+        state.wrongHistory.push({ ...qObj, userSelected: selectedIdx });
+        state.allSessionWrong.set(qObj.q, qObj);
+      }
+
+      // Style all option buttons
+      const buttons = document.querySelectorAll('#options-container .option-btn');
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        const letterEl = btn.querySelector('.opt-letter');
+        const iconEl = btn.querySelector('.opt-status-icon');
+
+        // Remove hover classes
+        btn.classList.remove('hover:border-[#0F2342]', 'hover:bg-slate-50/80');
+
+        if (idx === correctIdx) {
+          // Highlight correct answer in green (both when user got it right OR after showing wrong)
+          btn.classList.remove('border-slate-200', 'bg-white');
+          btn.classList.add('border-emerald-600', 'bg-emerald-50/90', 'ring-2', 'ring-emerald-500/20');
+          letterEl.classList.remove('bg-slate-100', 'text-slate-700');
+          letterEl.classList.add('bg-emerald-600', 'text-white');
+          iconEl.textContent = '✓';
+          iconEl.classList.remove('hidden');
+          iconEl.classList.add('text-emerald-600');
+        } else if (idx === selectedIdx && !isCorrect) {
+          // Highlight wrong selected answer in red
+          btn.classList.remove('border-slate-200', 'bg-white');
+          btn.classList.add('border-rose-600', 'bg-rose-50/90', 'ring-2', 'ring-rose-500/20');
+          letterEl.classList.remove('bg-slate-100', 'text-slate-700');
+          letterEl.classList.add('bg-rose-600', 'text-white');
+          iconEl.textContent = '✕';
+          iconEl.classList.remove('hidden');
+          iconEl.classList.add('text-rose-600');
+        } else {
+          // Dim unrelated options
+          btn.classList.add('opacity-55');
+        }
+      });
+
+      // Show Feedback & Short Explanation Box
+      const feedbackBox = document.getElementById('feedback-box');
+      const feedbackIcon = document.getElementById('feedback-icon');
+      const feedbackTitle = document.getElementById('feedback-title');
+      const feedbackExp = document.getElementById('feedback-explanation');
+
+      feedbackBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'bg-rose-50', 'border-rose-200');
+      feedbackIcon.classList.remove('bg-emerald-600', 'bg-rose-600', 'text-white');
+      feedbackTitle.classList.remove('text-emerald-800', 'text-rose-800');
+
+      if (isCorrect) {
+        feedbackBox.classList.add('bg-emerald-50', 'border-emerald-200');
+        feedbackIcon.classList.add('bg-emerald-600', 'text-white');
+        feedbackIcon.textContent = '✓';
+        feedbackTitle.classList.add('text-emerald-800');
+        feedbackTitle.textContent = `Chính xác! Đáp án đúng là ${OPTION_LABELS[correctIdx]}.`;
+      } else {
+        feedbackBox.classList.add('bg-rose-50', 'border-rose-200');
+        feedbackIcon.classList.add('bg-rose-600', 'text-white');
+        feedbackIcon.textContent = '✕';
+        feedbackTitle.classList.add('text-rose-800');
+        feedbackTitle.textContent = `Chưa chính xác! Bạn chọn ${OPTION_LABELS[selectedIdx]} — Đáp án đúng là ${OPTION_LABELS[correctIdx]}.`;
+      }
+
+      feedbackExp.innerHTML = `<strong class="text-slate-900">Giải thích:</strong> ${qObj.explanation}`;
+
+      // Update progress bar & enable Next button
+      const progressPct = Math.round(((state.currentIndex + 1) / state.questions.length) * 100);
+      document.getElementById('quiz-progress-bar').style.width = `${progressPct}%`;
+      document.getElementById('btn-next').disabled = false;
+    }
+
+    function nextQuestion() {
+      if (!state.answeredCurrent) return;
+      if (state.currentIndex < state.questions.length - 1) {
+        state.currentIndex++;
+        renderQuestion();
+      } else {
+        showSummary();
+      }
+    }
+
+    function finishQuizEarly() {
+      showSummary();
+    }
+
+    // =========================================================================
+    // SUMMARY & REVIEW
+    // =========================================================================
+    function showSummary() {
+      document.getElementById('view-quiz').classList.add('hidden');
+      document.getElementById('view-summary').classList.remove('hidden');
+
+      const answeredTotal = state.correctCount + state.wrongCount;
+      const denominator = answeredTotal > 0 ? answeredTotal : state.questions.length;
+      const score10 = ((state.correctCount / denominator) * 10).toFixed(1);
+
+      document.getElementById('summary-subtitle').textContent = `${state.quizBadge}: ${state.quizTitle}`;
+      document.getElementById('summary-score-10').textContent = score10;
+      document.getElementById('summary-correct-count').textContent = `${state.correctCount}/${denominator}`;
+      document.getElementById('summary-wrong-count').textContent = state.wrongCount;
+
+      const retryBtn = document.getElementById('btn-retry-wrong');
+      const reviewSection = document.getElementById('wrong-review-section');
+      const reviewList = document.getElementById('wrong-review-list');
+
+      if (state.wrongHistory.length > 0) {
+        retryBtn.classList.remove('hidden');
+        document.getElementById('btn-retry-wrong-count').textContent = state.wrongHistory.length;
+        reviewSection.classList.remove('hidden');
+
+        reviewList.innerHTML = state.wrongHistory.map((item, idx) => `
+          <div class="p-4 sm:p-5 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2">
+            <div class="text-xs font-bold text-slate-400">Câu sai #${idx + 1} ${item.chapterName ? `• ${item.chapterName}` : ''}</div>
+            <div class="font-bold text-slate-900 text-sm sm:text-base">${item.q}</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 text-xs sm:text-sm">
+              <div class="px-3 py-2 rounded-lg bg-rose-100/80 text-rose-800 border border-rose-200">
+                <strong>Bạn chọn (${OPTION_LABELS[item.userSelected]}):</strong> ${item.options[item.userSelected]}
+              </div>
+              <div class="px-3 py-2 rounded-lg bg-emerald-100/80 text-emerald-800 border border-emerald-200">
+                <strong>Đáp án đúng (${OPTION_LABELS[item.answer]}):</strong> ${item.options[item.answer]}
+              </div>
+            </div>
+            <div class="text-xs sm:text-sm text-slate-700 bg-white p-3 rounded-lg border border-slate-200/80">
+              <strong class="text-[#0F2342]">Giải thích:</strong> ${item.explanation}
+            </div>
+          </div>
+        `).join('');
+      } else {
+        retryBtn.classList.add('hidden');
+        reviewSection.classList.add('hidden');
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // KEYBOARD SHORTCUTS (1-4 / A-D to answer, Enter / Space for next)
+    // =========================================================================
+    function setupKeyboardShortcuts() {
+      document.addEventListener('keydown', (e) => {
+        const quizVisible = !document.getElementById('view-quiz').classList.contains('hidden');
+        if (!quizVisible) return;
+
+        const key = e.key.toUpperCase();
+        if (!state.answeredCurrent) {
+          if (key === '1' || key === 'A') selectOption(0);
+          else if (key === '2' || key === 'B') selectOption(1);
+          else if (key === '3' || key === 'C') selectOption(2);
+          else if (key === '4' || key === 'D') selectOption(3);
+        } else {
+          if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowRight') {
+            e.preventDefault();
+            nextQuestion();
+          }
+        }
+      });
+    }
+
+    // Boot app
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
